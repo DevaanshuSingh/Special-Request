@@ -3,36 +3,90 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Archival Compendium — Vintage JSON Index</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap"
-    rel="stylesheet"
-  />
+  <title>Archival Compendium — Salvaged Notes</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Pure inline SVG filters for jagged torn paper edges & mud grit -->
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true">
+    <defs>
+      <filter id="torn-edge" x="-6%" y="-6%" width="112%" height="112%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="4" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="rough-stamp" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="3" seed="11" result="stampNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="stampNoise" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
   <div class="page-frame">
+    <!-- Warped, torn paper silhouette behind readable content -->
+    <div class="torn-paper-backing" aria-hidden="true"></div>
+
+    <!-- Organic mud splatters, water rings, and dried dirt stains -->
+    <svg class="mud-overlay-svg" viewBox="0 0 900 1200" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="mudGrad1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#2e1b0a" stop-opacity="0.72" />
+          <stop offset="60%" stop-color="#4b2f14" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#5c3b1b" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="mudGrad2" cx="45%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#3a230e" stop-opacity="0.68" />
+          <stop offset="68%" stop-color="#593818" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#6b4620" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Heavy corner mud smears -->
+      <path d="M-20,1030 C45,990 125,1015 170,1075 C215,1135 280,1140 310,1220 L-20,1220 Z" fill="url(#mudGrad1)" />
+      <path d="M680,-10 C720,45 785,60 825,105 C865,148 890,210 920,235 L920,-10 Z" fill="url(#mudGrad2)" />
+      <path d="M-15,-10 C40,20 85,55 72,115 C55,155 15,165 -15,180 Z" fill="url(#mudGrad2)" />
+
+      <!-- Dried mud splatter blobs -->
+      <path d="M128,184 C142,175 162,188 156,204 C150,218 122,216 118,198 Z" fill="#3a230e" opacity="0.34" />
+      <circle cx="174" cy="196" r="5" fill="#3a230e" opacity="0.38" />
+      <circle cx="105" cy="212" r="3.5" fill="#2d1a09" opacity="0.42" />
+      <circle cx="145" cy="224" r="2.5" fill="#3a230e" opacity="0.35" />
+
+      <path d="M758,415 C782,402 812,424 798,448 C786,466 748,458 746,435 Z" fill="#3f2711" opacity="0.32" />
+      <circle cx="814" cy="404" r="6" fill="#341e0b" opacity="0.36" />
+      <circle cx="734" cy="458" r="4" fill="#3f2711" opacity="0.3" />
+      <circle cx="826" cy="442" r="3" fill="#2b1908" opacity="0.42" />
+
+      <path d="M635,965 C665,942 715,958 708,996 C700,1030 644,1028 625,998 Z" fill="#38220d" opacity="0.28" />
+      <circle cx="722" cy="952" r="5.5" fill="#38220d" opacity="0.35" />
+      <circle cx="608" cy="1008" r="4" fill="#2e1b0a" opacity="0.32" />
+
+      <!-- Rain & muddy cup water rings -->
+      <ellipse cx="745" cy="185" rx="64" ry="58" fill="none" stroke="#4d3115" stroke-width="3.2" stroke-dasharray="14 4 28 3" opacity="0.34" />
+      <ellipse cx="747" cy="186" rx="59" ry="53" fill="none" stroke="#6c4720" stroke-width="1.4" opacity="0.22" />
+
+      <ellipse cx="185" cy="790" rx="52" ry="46" fill="none" stroke="#452b12" stroke-width="2.6" stroke-dasharray="18 5 9 4" opacity="0.28" />
+      <ellipse cx="465" cy="540" rx="88" ry="62" fill="#5c3d1e" opacity="0.09" />
+    </svg>
+
     <div class="container">
-      <!-- Vintage Header -->
+      <!-- Weathered Header -->
       <header class="masthead">
         <div class="masthead-ornament" aria-hidden="true">
           <span class="ornament-line"></span>
-          <span class="ornament-diamond">◆</span>
+          <span class="ornament-diamond">× ✦ ×</span>
           <span class="ornament-line"></span>
         </div>
 
         <div class="masthead-row">
           <div class="masthead-titles">
-            <p class="masthead-kicker">Personal Reference Index</p>
+            <p class="masthead-kicker">Salvaged Field Notes // Rain-Soaked</p>
             <h1 class="masthead-title">Archival Compendium</h1>
           </div>
 
           <div class="masthead-actions">
             <button type="button" id="exportBtn" class="btn btn-gold" title="Merge original JSON with Local Storage entries and download data.json">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <path d="M21 15v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4" />
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
@@ -42,15 +96,15 @@
         </div>
 
         <p class="masthead-subtitle">
-          Browse entries from your local repository JSON, capture new notes into browser storage, and export a merged file anytime.
+          Mud-stained index pulled from local JSON scraps. Jot new entries into browser storage and salvage a merged file anytime.
         </p>
       </header>
 
       <!-- Fallback Banner (only shown when local fetch is blocked, e.g. file:// protocol) -->
       <aside id="fileFallbackBanner" class="fallback-banner hidden" role="status">
         <div class="fallback-text">
-          <strong>Local file access restricted:</strong>
-          <span>Your browser blocked automatic loading of <code>data.json</code> (common when opening via <code>file://</code>). Select <code>data.json</code> manually or serve via a local HTTP server.</span>
+          <strong>Local file access blocked:</strong>
+          <span>Browser prevented reading <code>data.json</code> directly (common under <code>file://</code>). Pick <code>data.json</code> manually or run a local server.</span>
         </div>
         <label class="btn btn-outline btn-sm file-picker-label">
           Load data.json
@@ -62,7 +116,7 @@
       <section class="controls-section" aria-label="Search and add entries">
         <div class="search-action-row">
           <div class="search-wrapper">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
@@ -70,7 +124,7 @@
               type="text"
               id="searchInput"
               class="search-input"
-              placeholder="Search keys or descriptions by keyword..."
+              placeholder="dig through smudged notes by keyword..."
               autocomplete="off"
               aria-label="Filter items by keyword"
             />
@@ -92,7 +146,7 @@
             aria-label="Add new JSON entry"
             title="Add new entry"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true">
               <line x1="12" y1="5" x2="12" y2="19" />
               <line x1="5" y1="12" x2="19" y2="12" />
             </svg>
@@ -100,11 +154,11 @@
         </div>
 
         <div class="meta-bar">
-          <span id="statusCount" class="meta-count">Loading entries&hellip;</span>
+          <span id="statusCount" class="meta-count">Scanning scraps&hellip;</span>
           <div class="meta-right">
             <span id="localBadgeCount" class="meta-local hidden"></span>
             <button type="button" id="clearLocalBtn" class="link-btn hidden" title="Remove entries saved only in browser Local Storage">
-              Clear local additions
+              Scrape local notes
             </button>
           </div>
         </div>
@@ -115,16 +169,16 @@
         <div id="entriesList" class="entries-list" role="list" aria-live="polite"></div>
 
         <div id="emptyState" class="empty-state hidden">
-          <div class="empty-ornament" aria-hidden="true">❧</div>
-          <h2 id="emptyStateTitle" class="empty-title">No matching entries found</h2>
-          <p id="emptyStateDesc" class="empty-desc">Try a different keyword or add a new entry using the plus button above.</p>
+          <div class="empty-ornament" aria-hidden="true">✗</div>
+          <h2 id="emptyStateTitle" class="empty-title">Nothing legible here</h2>
+          <p id="emptyStateDesc" class="empty-desc">Try another keyword or stamp a new entry with the + scrap above.</p>
           <button type="button" id="resetFilterBtn" class="btn btn-outline btn-sm hidden">Show all entries</button>
         </div>
       </main>
     </div>
   </div>
 
-  <!-- Add Entry Modal -->
+  <!-- Add Entry Modal (Torn Mud-Stained Scrap) -->
   <div id="modalOverlay" class="modal-overlay hidden" role="presentation">
     <div
       id="entryModal"
@@ -133,47 +187,50 @@
       aria-modal="true"
       aria-labelledby="modalTitle"
     >
-      <div class="modal-header">
-        <div>
-          <p class="modal-kicker">New Archive Record</p>
-          <h2 id="modalTitle" class="modal-title">Add JSON Entry</h2>
+      <div class="modal-torn-backing" aria-hidden="true"></div>
+      <div class="modal-inner">
+        <div class="modal-header">
+          <div>
+            <p class="modal-kicker">Torn Scrap // Margin Note</p>
+            <h2 id="modalTitle" class="modal-title">Add JSON Entry</h2>
+          </div>
+          <button type="button" id="closeModalBtn" class="modal-close-btn" aria-label="Close modal">
+            &times;
+          </button>
         </div>
-        <button type="button" id="closeModalBtn" class="modal-close-btn" aria-label="Close modal">
-          &times;
-        </button>
+
+        <form id="entryForm" class="modal-form" novalidate>
+          <div class="form-group">
+            <label for="entryKeyInput" class="form-label">JSON Key</label>
+            <input
+              type="text"
+              id="entryKeyInput"
+              class="form-input"
+              placeholder="e.g., M3-R5: Python Lambda Functions"
+              required
+            />
+            <p id="keyHint" class="form-hint hidden"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="entryValueInput" class="form-label">Value</label>
+            <textarea
+              id="entryValueInput"
+              class="form-textarea"
+              rows="5"
+              placeholder="Scribble the description, notes, or JSON value..."
+              required
+            ></textarea>
+          </div>
+
+          <p id="formError" class="form-error hidden" role="alert"></p>
+
+          <div class="modal-footer">
+            <button type="button" id="cancelModalBtn" class="btn btn-outline">Discard</button>
+            <button type="submit" class="btn btn-gold">Stamp Note</button>
+          </div>
+        </form>
       </div>
-
-      <form id="entryForm" class="modal-form" novalidate>
-        <div class="form-group">
-          <label for="entryKeyInput" class="form-label">JSON Key</label>
-          <input
-            type="text"
-            id="entryKeyInput"
-            class="form-input"
-            placeholder="e.g., M3-R5: Python Lambda Functions"
-            required
-          />
-          <p id="keyHint" class="form-hint hidden"></p>
-        </div>
-
-        <div class="form-group">
-          <label for="entryValueInput" class="form-label">Value</label>
-          <textarea
-            id="entryValueInput"
-            class="form-textarea"
-            rows="5"
-            placeholder="Enter the description, notes, or JSON value text..."
-            required
-          ></textarea>
-        </div>
-
-        <p id="formError" class="form-error hidden" role="alert"></p>
-
-        <div class="modal-footer">
-          <button type="button" id="cancelModalBtn" class="btn btn-outline">Cancel</button>
-          <button type="submit" class="btn btn-gold">Save to Index</button>
-        </div>
-      </form>
     </div>
   </div>
 

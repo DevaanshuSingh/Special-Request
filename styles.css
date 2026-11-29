@@ -1,45 +1,49 @@
 :root {
-  /* Mud & earth surrounding tones */
-  --mud-dark: #24190f;
-  --mud-mid: #3a2a19;
-  --mud-wet: #4e3821;
-  --mud-stain: rgba(74, 49, 22, 0.34);
-  --mud-ring: rgba(63, 40, 16, 0.42);
+  /* Mud, rain, and dirt outdoor palette */
+  --earth-black: #140d06;
+  --earth-mud: #25170b;
+  --earth-wet: #382311;
+  --mud-smudge: rgba(54, 33, 14, 0.45);
 
-  /* Soiled vintage white paper */
-  --paper-white: #f7f1e2;
-  --paper-stained: #ebe0c6;
-  --paper-edge: #d8c7a3;
-  --paper-card: #f6efe0;
+  /* Soiled, rain-soaked dirty white paper */
+  --paper-wet: #dfd1b2;
+  --paper-base: #ece1c6;
+  --paper-pale: #f2ead4;
+  --paper-stained: #cbb68c;
 
-  /* Tarnished antique gold */
-  --gold-deep: #6b4e12;
-  --gold-primary: #997220;
-  --gold-bright: #bd9437;
-  --gold-muted: #b89c5e;
-  --gold-hairline: rgba(145, 112, 46, 0.38);
+  /* Rusted / oxidized gold & dried ink */
+  --rust-gold: #7f591c;
+  --rust-gold-dark: #573b0d;
+  --rust-gold-edge: #9b7328;
 
-  /* Weathered ink */
-  --ink-primary: #24190d;
-  --ink-secondary: #4a3a26;
-  --ink-muted: #725d42;
-  --danger: #8b261b;
-  --danger-bg: #f4dfda;
+  /* Faded scratched ink */
+  --ink-dark: #21160b;
+  --ink-faded: rgba(38, 25, 12, 0.84);
+  --ink-ghost: rgba(66, 45, 22, 0.72);
+  --ink-smudge: rgba(58, 36, 14, 0.28);
+  --danger-ink: #721d12;
 
-  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-body: "Lora", Georgia, "Times New Roman", serif;
+  --font-rough-serif: Georgia, "Times New Roman", serif;
+  --font-typewriter: "Courier New", Courier, monospace;
 
-  --shadow-page: 0 20px 50px rgba(10, 6, 2, 0.68), 0 4px 14px rgba(10, 6, 2, 0.45);
-  --shadow-card: 2px 3px 10px rgba(48, 32, 12, 0.16);
-  --shadow-modal: 0 24px 60px rgba(12, 8, 3, 0.58);
+  --torn-polygon: polygon(
+    1% 2%, 8% 0.5%, 15% 2.2%, 23% 0.4%, 31% 1.8%, 40% 0.2%, 49% 2%, 58% 0.6%,
+    68% 2.3%, 77% 0.5%, 86% 1.9%, 94% 0.2%, 98.8% 3.5%,
+    97.4% 11%, 99.3% 19%, 97.9% 28%, 99.6% 38%, 97.6% 49%, 99.4% 60%,
+    98.1% 71%, 99.5% 82%, 97.8% 91%, 99% 98.2%,
+    92% 99.4%, 83% 97.6%, 73% 99.5%, 64% 97.9%, 54% 99.3%, 44% 97.5%,
+    34% 99.6%, 24% 97.8%, 14% 99.2%, 6% 97.4%, 0.8% 98.8%,
+    1.9% 89%, 0.4% 79%, 2.1% 68%, 0.5% 57%, 1.8% 46%, 0.3% 35%, 2% 24%, 0.6% 12%
+  );
 
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --scrap-polygon: polygon(
+    2% 4%, 18% 1%, 38% 3.5%, 61% 0.5%, 83% 3%, 98% 1.5%,
+    99% 28%, 97% 54%, 99.5% 82%, 97.5% 97%,
+    79% 99%, 56% 96.5%, 33% 99.5%, 11% 97%, 1.5% 98.5%,
+    0.5% 74%, 2.2% 48%, 0.4% 22%
+  );
 
-  /* Subtle organic SVG paper grain & grit */
-  --grit-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.28  0 0 0 0 0.19  0 0 0 0 0.08  0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  --grit-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.22  0 0 0 0 0.14  0 0 0 0 0.06  0 0 0 0.34 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='0.72'/%3E%3C/svg%3E");
 }
 
 *,
@@ -50,113 +54,120 @@
 
 html {
   font-size: 16px;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Damp muddy earth beneath the dropped page */
-body {
-  margin: 0;
-  min-height: 100vh;
-  background-color: var(--mud-dark);
-  background-image:
-    var(--grit-svg),
-    radial-gradient(ellipse at 12% 15%, rgba(92, 65, 34, 0.65) 0%, transparent 48%),
-    radial-gradient(ellipse at 85% 22%, rgba(78, 53, 27, 0.55) 0%, transparent 45%),
-    radial-gradient(ellipse at 70% 85%, rgba(98, 69, 36, 0.6) 0%, transparent 50%),
-    radial-gradient(ellipse at 20% 80%, rgba(44, 30, 16, 0.85) 0%, transparent 55%),
-    linear-gradient(165deg, #322314 0%, #24190e 52%, #1a120a 100%);
-  color: var(--ink-primary);
-  font-family: var(--font-body);
-  line-height: 1.6;
-  padding: 2rem 1rem 3.5rem;
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 .hidden {
   display: none !important;
 }
 
-/* Mud-stained, slightly crooked sheet of vintage golden & white paper */
+/* Outdoor wet muddy earth background */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--earth-black);
+  background-image:
+    var(--grit-noise),
+    radial-gradient(ellipse 55% 40% at 15% 18%, rgba(74, 47, 20, 0.72) 0%, transparent 65%),
+    radial-gradient(ellipse 48% 35% at 84% 24%, rgba(62, 39, 16, 0.7) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 45% at 62% 82%, rgba(84, 54, 24, 0.68) 0%, transparent 64%),
+    radial-gradient(ellipse 44% 38% at 22% 86%, rgba(30, 18, 8, 0.9) 0%, transparent 66%),
+    linear-gradient(155deg, #27190c 0%, #170e06 58%, #0e0803 100%);
+  color: var(--ink-dark);
+  font-family: var(--font-typewriter);
+  line-height: 1.58;
+  padding: 2.2rem 1rem 4rem;
+}
+
+/* Crooked outer paper assembly dropped in mud */
 .page-frame {
   position: relative;
   max-width: 900px;
   margin: 0 auto;
-  background-color: var(--paper-edge);
-  background-image:
-    radial-gradient(circle at 6% 8%, rgba(69, 44, 18, 0.55) 0%, transparent 24%),
-    radial-gradient(circle at 95% 92%, rgba(62, 40, 16, 0.62) 0%, transparent 28%),
-    radial-gradient(circle at 92% 12%, rgba(88, 60, 26, 0.42) 0%, transparent 22%),
-    linear-gradient(135deg, #e5d8b8 0%, #f1e8d1 45%, #d9c7a0 100%);
-  border: 1px solid #6b502b;
-  border-radius: 5px 10px 7px 12px;
-  padding: 7px;
-  box-shadow:
-    var(--shadow-page),
-    inset 0 0 28px rgba(58, 37, 14, 0.52);
-  transform: rotate(-0.32deg);
+  transform: rotate(-1.05deg);
+  filter: drop-shadow(0 24px 36px rgba(5, 2, 0, 0.85)) drop-shadow(4px 8px 10px rgba(10, 5, 1, 0.7));
 }
 
+/* Torn, displaced paper edge backing */
+.torn-paper-backing {
+  position: absolute;
+  inset: -6px;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--paper-stained);
+  background-image:
+    radial-gradient(circle at 8% 92%, #3d240e 0%, rgba(61, 36, 14, 0.45) 18%, transparent 38%),
+    radial-gradient(circle at 94% 6%, #452910 0%, rgba(69, 41, 16, 0.4) 16%, transparent 34%),
+    linear-gradient(142deg, #bfa678 0%, #dac79f 48%, #a68b5a 100%);
+  clip-path: var(--torn-polygon);
+  filter: url(#torn-edge);
+  box-shadow: inset 0 0 42px rgba(42, 24, 9, 0.65);
+}
+
+/* Mud splatter & water ring SVG overlay */
+.mud-overlay-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  clip-path: var(--torn-polygon);
+  mix-blend-mode: multiply;
+}
+
+/* Main water-damaged, stained sheet of ruled paper */
 .container {
   position: relative;
+  z-index: 2;
   overflow: hidden;
-  border: 1.5px solid var(--gold-muted);
-  border-radius: 3px 7px 5px 8px;
-  padding: 2.3rem 2.25rem 2.6rem;
-  background-color: var(--paper-white);
-  /* Layered soiled paper, mud smudges, water rings, and fold creases */
+  padding: 2.6rem 2.35rem 3rem 2.8rem;
+  clip-path: var(--torn-polygon);
+  background-color: var(--paper-base);
+  /* Layered rain stains, mud smears, fold creases, and washed-out ruled notebook lines */
   background-image:
-    /* Fold crease across page */
-    linear-gradient(176deg, transparent 48.2%, rgba(72, 48, 20, 0.11) 48.8%, rgba(255, 252, 244, 0.45) 49.4%, transparent 50%),
-    linear-gradient(88deg, transparent 51.4%, rgba(68, 45, 19, 0.08) 51.8%, rgba(255, 250, 238, 0.35) 52.3%, transparent 52.8%),
-    /* Heavy mud smudges & wet soil blotches */
-    radial-gradient(ellipse 38% 22% at 8% 94%, rgba(71, 46, 20, 0.38) 0%, rgba(102, 69, 32, 0.18) 52%, transparent 76%),
-    radial-gradient(ellipse 32% 18% at 93% 6%, rgba(78, 52, 22, 0.34) 0%, rgba(112, 78, 38, 0.14) 55%, transparent 78%),
-    radial-gradient(circle at 86% 68%, rgba(84, 56, 25, 0.19) 0%, rgba(84, 56, 25, 0.06) 44%, transparent 65%),
-    radial-gradient(ellipse 26% 14% at 22% 16%, rgba(114, 82, 40, 0.14) 0%, transparent 70%),
-    /* Aged white paper gradient */
-    radial-gradient(circle at 50% 42%, #faf6eb 0%, #f1e7ce 68%, #dfd0ad 100%);
+    /* Heavy crumpled diagonal creases */
+    linear-gradient(164deg, transparent 39.2%, rgba(44, 26, 10, 0.16) 39.7%, rgba(255, 250, 236, 0.42) 40.3%, transparent 41%),
+    linear-gradient(23deg, transparent 61.5%, rgba(46, 28, 11, 0.14) 62%, rgba(255, 250, 236, 0.35) 62.5%, transparent 63.2%),
+    linear-gradient(94deg, transparent 48.6%, rgba(52, 32, 12, 0.12) 49%, rgba(255, 248, 230, 0.3) 49.6%, transparent 50.2%),
+    /* Rain-washed mud smears that obscure parts of the ruled lines */
+    radial-gradient(ellipse 46% 24% at 10% 94%, rgba(56, 33, 12, 0.46) 0%, rgba(88, 56, 24, 0.24) 55%, transparent 80%),
+    radial-gradient(ellipse 38% 20% at 92% 7%, rgba(62, 37, 14, 0.42) 0%, rgba(96, 62, 27, 0.2) 55%, transparent 80%),
+    radial-gradient(ellipse 32% 22% at 62% 52%, rgba(120, 84, 42, 0.2) 0%, rgba(154, 114, 64, 0.08) 58%, transparent 78%),
+    radial-gradient(ellipse 28% 18% at 18% 26%, rgba(102, 68, 30, 0.18) 0%, transparent 72%),
+    /* Faint washed-out ruled notebook lines + faded red margin line */
+    linear-gradient(90deg, transparent 36px, rgba(138, 62, 48, 0.22) 36px 37.5px, transparent 37.5px),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 30px,
+      rgba(86, 102, 108, 0.22) 30px,
+      rgba(86, 102, 108, 0.22) 31.5px
+    ),
+    /* Uneven waterlogged paper base */
+    radial-gradient(circle at 48% 40%, #f3ebd5 0%, #e5d6b4 62%, #ccb68a 100%);
   box-shadow:
-    inset 0 0 65px rgba(68, 45, 18, 0.34),
-    inset 14px 16px 36px rgba(62, 40, 16, 0.22),
-    inset -16px -18px 42px rgba(62, 40, 16, 0.26);
+    inset 0 0 85px rgba(48, 28, 10, 0.54),
+    inset 18px 22px 44px rgba(42, 24, 8, 0.34),
+    inset -20px -24px 48px rgba(42, 24, 8, 0.38);
 }
 
-/* Gritty soil texture + mud splatters overlay */
+/* Full-sheet gritty dirt noise overlay */
 .container::before {
   content: "";
   position: absolute;
   inset: 0;
-  pointer-events: none;
   z-index: 1;
-  background-image:
-    var(--grit-svg),
-    /* Scattered mud splatters & foxing spots */
-    radial-gradient(circle at 14% 24%, rgba(72, 47, 19, 0.32) 0 2px, transparent 3px),
-    radial-gradient(circle at 16% 26%, rgba(72, 47, 19, 0.22) 0 4px, transparent 5.5px),
-    radial-gradient(circle at 79% 19%, rgba(65, 42, 16, 0.36) 0 2.5px, transparent 4px),
-    radial-gradient(circle at 82% 22%, rgba(82, 54, 22, 0.24) 0 5px, transparent 7px),
-    radial-gradient(circle at 91% 48%, rgba(68, 44, 17, 0.3) 0 3px, transparent 5px),
-    radial-gradient(circle at 11% 74%, rgba(68, 44, 17, 0.35) 0 3.5px, transparent 5.5px),
-    radial-gradient(circle at 28% 88%, rgba(76, 50, 20, 0.26) 0 6px, transparent 9px),
-    radial-gradient(circle at 67% 91%, rgba(68, 44, 17, 0.28) 0 3px, transparent 5px),
-    radial-gradient(circle at 46% 11%, rgba(89, 60, 26, 0.2) 0 4px, transparent 6.5px);
-  opacity: 0.72;
-}
-
-/* Dried muddy water ring & dirty thumbprint smudge */
-.container::after {
-  content: "";
-  position: absolute;
-  inset: 0;
   pointer-events: none;
-  z-index: 1;
-  background-image:
-    /* Muddy cup/puddle ring near top-right */
-    radial-gradient(circle at 84% 16%, transparent 38px, rgba(84, 56, 24, 0.16) 41px, rgba(64, 41, 16, 0.28) 43px, transparent 46px),
-    /* Dried mud smudge along bottom-left corner */
-    radial-gradient(ellipse 140px 75px at 5% 97%, rgba(62, 40, 16, 0.44) 0%, rgba(88, 59, 26, 0.22) 55%, transparent 78%),
-    /* Dirty thumb smudge on right margin */
-    radial-gradient(ellipse 36px 64px at 97% 58%, rgba(74, 49, 21, 0.3) 0%, rgba(96, 66, 30, 0.12) 60%, transparent 80%);
+  background-image: var(--grit-noise);
+  opacity: 0.78;
 }
 
 .container > * {
@@ -164,87 +175,100 @@ body {
   z-index: 2;
 }
 
-/* Masthead / Header */
+/* Header — crooked, scratched typewriter & weathered serif */
 .masthead {
-  padding-bottom: 1.45rem;
-  border-bottom: 1.5px solid rgba(133, 98, 32, 0.42);
-  margin-bottom: 1.55rem;
+  padding-bottom: 1.3rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2.5px dashed rgba(62, 38, 14, 0.5);
+  transform: rotate(0.45deg);
 }
 
 .masthead-ornament {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.95rem;
-  color: var(--gold-primary);
+  gap: 0.55rem;
+  margin-bottom: 0.65rem;
+  color: rgba(88, 58, 20, 0.76);
+  transform: rotate(-0.7deg);
 }
 
 .ornament-line {
   flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
-  opacity: 0.75;
+  height: 2px;
+  border-top: 1.5px dashed rgba(82, 52, 18, 0.55);
 }
 
 .ornament-diamond {
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
+  font-family: var(--font-typewriter);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  opacity: 0.8;
 }
 
 .masthead-row {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1.15rem;
   flex-wrap: wrap;
 }
 
+.masthead-titles {
+  transform: rotate(-0.85deg);
+}
+
 .masthead-kicker {
-  margin: 0 0 0.2rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
+  margin: 0 0 0.25rem;
+  font-family: var(--font-typewriter);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold-deep);
-  font-weight: 700;
+  color: var(--rust-gold-dark);
+  opacity: 0.82;
+  text-shadow: 1px 1px 1px var(--ink-smudge);
 }
 
 .masthead-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-family: var(--font-rough-serif);
+  font-size: clamp(1.95rem, 4.2vw, 2.75rem);
   font-weight: 700;
-  line-height: 1.08;
-  color: var(--ink-primary);
-  letter-spacing: -0.01em;
-  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.7);
+  line-height: 1.06;
+  color: var(--ink-dark);
+  opacity: 0.9;
+  letter-spacing: 0.01em;
+  text-shadow:
+    1.5px 1.5px 2px rgba(48, 28, 10, 0.34),
+    -1px 0 1px rgba(102, 66, 26, 0.2);
 }
 
 .masthead-subtitle {
-  margin: 0.7rem 0 0;
-  color: var(--ink-secondary);
-  font-size: 0.95rem;
-  max-width: 64ch;
+  margin: 0.8rem 0 0;
+  font-family: var(--font-typewriter);
+  color: var(--ink-faded);
+  font-size: 0.88rem;
+  max-width: 62ch;
+  transform: rotate(-0.3deg);
+  text-shadow: 0.5px 0.5px 1px var(--ink-smudge);
 }
 
-/* Buttons */
+/* Stamped, worn-out, crooked buttons */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  font-weight: 600;
-  padding: 0.62rem 1.15rem;
-  border-radius: var(--radius-sm);
+  gap: 0.45rem;
+  font-family: var(--font-typewriter);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.66rem 1.2rem 0.56rem 1.05rem;
+  border-radius: 2px 6px 3px 5px;
   cursor: pointer;
-  transition:
-    background-color var(--transition),
-    border-color var(--transition),
-    color var(--transition),
-    transform var(--transition),
-    box-shadow var(--transition);
-  text-decoration: none;
+  clip-path: var(--scrap-polygon);
+  transition: transform 140ms ease, filter 140ms ease;
   white-space: nowrap;
 }
 
@@ -257,51 +281,60 @@ body {
 .clear-search-btn:focus-visible,
 .link-btn:focus-visible,
 .entry-remove-btn:focus-visible {
-  outline: 2px solid var(--gold-bright);
-  outline-offset: 2px;
+  outline: 2px dashed var(--rust-gold-dark);
+  outline-offset: 3px;
 }
 
-/* Tarnished antique gold button */
+/* Export JSON: Rusted brass / dried ink stamp */
 .btn-gold {
-  background: linear-gradient(145deg, #b89036 0%, #8e691b 65%, #755414 100%);
-  color: #fcf7ea;
-  border: 1px solid #593e0c;
+  background-color: #6f4c16;
+  background-image:
+    var(--grit-noise),
+    radial-gradient(circle at 20% 25%, rgba(168, 126, 48, 0.42) 0%, transparent 55%),
+    radial-gradient(circle at 82% 78%, rgba(42, 24, 8, 0.55) 0%, transparent 50%),
+    linear-gradient(148deg, #8b6321 0%, #634313 60%, #4b310c 100%);
+  color: #efe2c4;
+  border: 2.5px solid #382209;
+  transform: rotate(-2.1deg);
   box-shadow:
-    0 2px 6px rgba(42, 28, 10, 0.34),
-    inset 0 1px 0 rgba(255, 238, 188, 0.3);
+    3px 4px 0 rgba(36, 20, 6, 0.55),
+    inset 0 0 12px rgba(28, 15, 4, 0.45);
+  text-shadow: 1px 1px 1px rgba(22, 12, 3, 0.65);
 }
 
 .btn-gold:hover {
-  background: linear-gradient(145deg, #c29a3f 0%, #836016 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(42, 28, 10, 0.4);
+  transform: rotate(-0.8deg) translateY(-1px);
+  filter: brightness(1.07);
 }
 
 .btn-gold:active {
-  transform: translateY(0);
+  transform: rotate(-1.8deg) translateY(1px);
 }
 
 .btn-outline {
-  background: rgba(248, 241, 224, 0.88);
-  color: var(--ink-primary);
-  border: 1px solid var(--gold-muted);
-  box-shadow: inset 0 0 10px rgba(84, 56, 22, 0.08);
+  background-color: #dfd1b0;
+  background-image: var(--grit-noise);
+  color: var(--ink-dark);
+  border: 2px dashed #5a3c1a;
+  transform: rotate(1.1deg);
+  box-shadow: 2px 3px 0 rgba(48, 28, 10, 0.35);
 }
 
 .btn-outline:hover {
-  background: #eadcb9;
-  border-color: var(--gold-primary);
+  background-color: #d3c098;
+  transform: rotate(0.2deg);
 }
 
 .btn-sm {
-  padding: 0.42rem 0.85rem;
-  font-size: 0.84rem;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.78rem;
 }
 
 .icon {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
+  opacity: 0.88;
 }
 
 /* Fallback Banner */
@@ -311,33 +344,33 @@ body {
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
-  background: rgba(235, 222, 193, 0.85);
-  border: 1px solid var(--gold-muted);
-  border-left: 4px solid var(--gold-primary);
-  border-radius: var(--radius-sm);
-  padding: 0.85rem 1rem;
-  margin-bottom: 1.4rem;
-  font-size: 0.88rem;
-  color: var(--ink-secondary);
+  background: rgba(204, 181, 134, 0.72);
+  background-image: var(--grit-noise);
+  border: 2px dashed #5b3b18;
+  border-left: 5px solid #4d2f11;
+  padding: 0.85rem 1.05rem;
+  margin-bottom: 1.45rem;
+  font-size: 0.82rem;
+  color: var(--ink-faded);
+  transform: rotate(-0.6deg);
 }
 
 .fallback-text code {
-  background: rgba(112, 80, 26, 0.14);
-  color: var(--ink-primary);
-  padding: 0.08rem 0.35rem;
-  border-radius: 3px;
-  font-size: 0.85em;
+  background: rgba(58, 36, 14, 0.16);
+  color: var(--ink-dark);
+  padding: 0.08rem 0.3rem;
+  font-weight: 700;
 }
 
-/* Search + Plus Button Row */
+/* Crooked Search Bar + Rusted Stamp Plus Button */
 .controls-section {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.65rem;
 }
 
 .search-action-row {
   display: flex;
-  align-items: stretch;
-  gap: 0.65rem;
+  align-items: center;
+  gap: 0.8rem;
 }
 
 .search-wrapper {
@@ -345,89 +378,102 @@ body {
   flex: 1;
   display: flex;
   align-items: center;
+  transform: rotate(-0.9deg);
 }
 
 .search-icon {
   position: absolute;
-  left: 0.95rem;
-  width: 18px;
-  height: 18px;
-  color: var(--gold-deep);
+  left: 0.85rem;
+  width: 17px;
+  height: 17px;
+  color: rgba(58, 36, 14, 0.76);
   pointer-events: none;
+  transform: rotate(-6deg);
 }
 
 .search-input {
   width: 100%;
-  height: 48px;
-  padding: 0.65rem 2.6rem 0.65rem 2.75rem;
-  font-family: var(--font-body);
-  font-size: 0.98rem;
-  color: var(--ink-primary);
-  background:
-    radial-gradient(ellipse at 92% 85%, rgba(84, 56, 22, 0.12) 0%, transparent 50%),
-    rgba(250, 244, 228, 0.92);
-  border: 1.5px solid #9e7f42;
-  border-radius: var(--radius-md);
-  box-shadow: inset 1px 2px 6px rgba(68, 45, 18, 0.14);
-  transition: border-color var(--transition), box-shadow var(--transition);
+  height: 49px;
+  /* Uneven distressed padding */
+  padding: 0.78rem 2.6rem 0.5rem 2.45rem;
+  font-family: var(--font-typewriter);
+  font-size: 0.94rem;
+  color: var(--ink-dark);
+  background-color: #ebe0c4;
+  background-image:
+    var(--grit-noise),
+    radial-gradient(ellipse at 88% 82%, rgba(62, 37, 14, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 14% 16%, rgba(84, 52, 20, 0.14) 0%, transparent 38%);
+  /* Cracked / jagged uneven border */
+  border-style: solid dashed solid solid;
+  border-width: 2px 3.5px 3px 2px;
+  border-color: #4d3216 #3a240d #5c3c1b #482e13;
+  border-radius: 3px 13px 2px 10px;
+  box-shadow:
+    inset 2px 3px 8px rgba(48, 28, 10, 0.28),
+    2px 3px 0 rgba(52, 32, 12, 0.26);
+  text-shadow: 0.5px 0.5px 1px var(--ink-smudge);
 }
 
 .search-input::placeholder {
-  color: var(--ink-muted);
+  color: rgba(68, 44, 20, 0.64);
   font-style: italic;
+  text-shadow: 1px 1px 2px rgba(68, 44, 20, 0.25);
 }
 
 .search-input:focus {
   outline: none;
-  border-color: var(--gold-deep);
+  border-color: #2f1b08;
   box-shadow:
-    inset 1px 2px 5px rgba(68, 45, 18, 0.14),
-    0 0 0 3px rgba(153, 114, 32, 0.22);
+    inset 2px 3px 8px rgba(48, 28, 10, 0.32),
+    3px 4px 0 rgba(48, 28, 10, 0.35);
 }
 
 .clear-search-btn {
   position: absolute;
-  right: 0.6rem;
-  width: 28px;
-  height: 28px;
-  border: none;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--ink-muted);
-  font-size: 1.25rem;
+  right: 0.55rem;
+  width: 26px;
+  height: 26px;
+  border: 1.5px dashed rgba(72, 46, 20, 0.45);
+  border-radius: 2px 7px 3px 6px;
+  background: rgba(212, 192, 150, 0.65);
+  color: var(--ink-dark);
+  font-family: var(--font-typewriter);
+  font-size: 1.15rem;
   line-height: 1;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color var(--transition), color var(--transition);
 }
 
 .clear-search-btn:hover {
-  background: rgba(114, 84, 36, 0.15);
-  color: var(--ink-primary);
+  background: rgba(154, 118, 62, 0.45);
 }
 
-/* Plus Button directly to the right of the search bar */
+/* Plus Button directly right of search bar: worn rusted stamp scrap */
 .btn-plus {
-  width: 48px;
+  width: 50px;
   height: 48px;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-md);
-  border: 1.5px solid #593e0c;
-  background: linear-gradient(145deg, #b89036 0%, #8e691b 70%, #735212 100%);
-  color: #fcf7ea;
+  border-radius: 3px 8px 2px 7px;
+  border: 2.5px solid #351f08;
+  background-color: #6b4815;
+  background-image:
+    var(--grit-noise),
+    radial-gradient(circle at 75% 25%, rgba(164, 122, 44, 0.4) 0%, transparent 52%),
+    linear-gradient(142deg, #8b6321 0%, #5e3f11 75%, #462d0a 100%);
+  color: #f2e4c4;
   cursor: pointer;
+  clip-path: var(--scrap-polygon);
+  transform: rotate(3.1deg);
   box-shadow:
-    0 2px 7px rgba(42, 28, 10, 0.34),
-    inset 0 1px 0 rgba(255, 238, 188, 0.28);
-  transition:
-    transform var(--transition),
-    box-shadow var(--transition),
-    background var(--transition);
+    3px 4px 0 rgba(34, 19, 5, 0.56),
+    inset 0 0 10px rgba(24, 12, 3, 0.42);
+  transition: transform 140ms ease, filter 140ms ease;
 }
 
 .btn-plus svg {
@@ -436,13 +482,12 @@ body {
 }
 
 .btn-plus:hover {
-  background: linear-gradient(145deg, #c29a3f 0%, #836016 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(42, 28, 10, 0.42);
+  transform: rotate(1.2deg) translateY(-1px);
+  filter: brightness(1.08);
 }
 
 .btn-plus:active {
-  transform: translateY(0);
+  transform: rotate(2.8deg) translateY(1px);
 }
 
 /* Meta bar */
@@ -452,9 +497,10 @@ body {
   justify-content: space-between;
   gap: 0.75rem;
   flex-wrap: wrap;
-  margin-top: 0.75rem;
-  font-size: 0.85rem;
-  color: var(--ink-muted);
+  margin-top: 0.9rem;
+  font-size: 0.8rem;
+  color: var(--ink-ghost);
+  transform: rotate(0.35deg);
 }
 
 .meta-right {
@@ -467,81 +513,81 @@ body {
 .meta-local {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  background: rgba(232, 215, 175, 0.82);
-  color: var(--gold-deep);
-  border: 1px solid var(--gold-muted);
-  border-radius: 999px;
-  padding: 0.14rem 0.65rem;
-  font-size: 0.78rem;
-  font-weight: 600;
+  background: rgba(182, 152, 98, 0.42);
+  color: var(--ink-dark);
+  border: 1.5px dashed #5d3f1a;
+  padding: 0.12rem 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  transform: rotate(-1.2deg);
 }
 
 .link-btn {
   background: none;
   border: none;
   padding: 0;
-  font-family: var(--font-body);
-  font-size: 0.82rem;
-  color: var(--gold-deep);
-  text-decoration: underline;
+  font-family: var(--font-typewriter);
+  font-size: 0.78rem;
+  color: var(--danger-ink);
+  text-decoration: underline wavy rgba(114, 29, 18, 0.65);
   text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .link-btn:hover {
-  color: var(--danger);
+  color: #3d0c06;
 }
 
-/* Entries List — soiled paper scraps / smudged archival slips */
+/* Distressed Note List — scribbled directly onto stained paper, separated by crooked broken lines */
 .entries-list {
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 0.55rem;
 }
 
 .entry-card {
   position: relative;
-  background-color: var(--paper-card);
-  background-image:
-    radial-gradient(circle at 96% 88%, rgba(74, 49, 21, 0.16) 0%, transparent 32%),
-    radial-gradient(circle at 4% 12%, rgba(92, 62, 26, 0.1) 0%, transparent 28%),
-    linear-gradient(178deg, rgba(252, 248, 236, 0.9) 0%, rgba(236, 224, 195, 0.85) 100%);
-  border: 1px solid rgba(114, 84, 38, 0.42);
-  border-left: 3.5px solid var(--gold-primary);
-  border-radius: 4px 7px 5px 6px;
-  padding: 1.1rem 1.25rem;
-  box-shadow:
-    var(--shadow-card),
-    inset 0 0 22px rgba(82, 54, 22, 0.11);
-  transition:
-    border-color var(--transition),
-    box-shadow var(--transition),
-    transform var(--transition);
+  padding: 1.05rem 1rem 1.15rem 1.2rem;
+  background: transparent;
+  border-bottom: 2px dashed rgba(62, 37, 14, 0.46);
+  border-left: 3px solid rgba(110, 74, 26, 0.45);
+  transition: background-color 140ms ease;
 }
 
-.entry-card:nth-child(odd) {
-  transform: rotate(-0.18deg);
+/* Alternating crooked alignments & uneven margins like hand-scribbled notes */
+.entry-card:nth-child(4n+1) {
+  transform: rotate(-0.55deg);
+  margin-left: 0.25rem;
+  background: radial-gradient(ellipse at 92% 80%, rgba(72, 44, 16, 0.11) 0%, transparent 48%);
 }
 
-.entry-card:nth-child(even) {
-  transform: rotate(0.16deg);
+.entry-card:nth-child(4n+2) {
+  transform: rotate(0.45deg);
+  margin-right: 0.4rem;
+  border-bottom-style: dotted;
+  background: radial-gradient(ellipse at 12% 20%, rgba(84, 52, 20, 0.1) 0%, transparent 45%);
+}
+
+.entry-card:nth-child(4n+3) {
+  transform: rotate(-0.32deg);
+  margin-left: 0.55rem;
+}
+
+.entry-card:nth-child(4n+4) {
+  transform: rotate(0.62deg);
+  margin-left: -0.15rem;
+  background: radial-gradient(ellipse at 75% 30%, rgba(68, 42, 16, 0.12) 0%, transparent 46%);
 }
 
 .entry-card:hover {
-  transform: rotate(0deg);
-  border-color: rgba(114, 84, 38, 0.68);
-  border-left-color: var(--gold-deep);
-  box-shadow:
-    3px 5px 14px rgba(48, 32, 12, 0.22),
-    inset 0 0 20px rgba(82, 54, 22, 0.12);
+  background-color: rgba(98, 66, 28, 0.08);
 }
 
 .entry-card--local {
-  background-image:
-    radial-gradient(circle at 92% 14%, rgba(153, 114, 32, 0.14) 0%, transparent 34%),
-    radial-gradient(circle at 6% 90%, rgba(74, 49, 21, 0.16) 0%, transparent 34%),
-    linear-gradient(180deg, rgba(251, 244, 221, 0.94) 0%, rgba(235, 219, 179, 0.9) 100%);
+  border-left: 4px dashed var(--rust-gold-dark);
+  background:
+    radial-gradient(circle at 95% 20%, rgba(127, 89, 28, 0.16) 0%, transparent 40%),
+    rgba(224, 204, 158, 0.34);
 }
 
 .entry-header {
@@ -549,17 +595,19 @@ body {
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 0.42rem;
+  margin-bottom: 0.38rem;
 }
 
 .entry-key {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.32rem;
+  font-family: var(--font-rough-serif);
+  font-size: 1.24rem;
   font-weight: 700;
   line-height: 1.25;
-  color: var(--ink-primary);
+  color: var(--ink-dark);
+  opacity: 0.88;
   word-break: break-word;
+  text-shadow: 0.8px 0.8px 1.2px rgba(48, 28, 10, 0.28);
 }
 
 .entry-badges {
@@ -567,26 +615,28 @@ body {
   align-items: center;
   gap: 0.45rem;
   flex-shrink: 0;
+  transform: rotate(1.4deg);
 }
 
 .badge-local {
-  font-size: 0.7rem;
+  font-family: var(--font-typewriter);
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 700;
-  color: var(--gold-deep);
-  background: rgba(235, 217, 172, 0.85);
-  border: 1px solid var(--gold-muted);
-  border-radius: 999px;
-  padding: 0.14rem 0.55rem;
+  color: #3f260b;
+  background: rgba(182, 146, 78, 0.42);
+  border: 1.5px solid #593b16;
+  padding: 0.1rem 0.48rem;
 }
 
 .entry-remove-btn {
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  color: var(--ink-muted);
+  background: rgba(212, 186, 138, 0.55);
+  border: 1.5px dashed #5d3a1a;
+  color: var(--danger-ink);
+  font-family: var(--font-typewriter);
   font-size: 1rem;
+  font-weight: 700;
   line-height: 1;
   width: 24px;
   height: 24px;
@@ -594,61 +644,60 @@ body {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: color var(--transition), background-color var(--transition), border-color var(--transition);
 }
 
 .entry-remove-btn:hover {
-  color: var(--danger);
-  background: var(--danger-bg);
-  border-color: rgba(139, 38, 27, 0.32);
+  background: rgba(145, 45, 32, 0.22);
 }
 
 .entry-value {
   margin: 0;
-  font-size: 0.96rem;
-  color: var(--ink-secondary);
+  font-family: var(--font-typewriter);
+  font-size: 0.9rem;
+  color: var(--ink-faded);
+  opacity: 0.86;
   white-space: pre-wrap;
   word-break: break-word;
+  text-shadow: 0.5px 0.5px 1px rgba(52, 30, 10, 0.2);
 }
 
 mark.highlight {
-  background: rgba(196, 152, 52, 0.38);
-  color: var(--ink-primary);
+  background: rgba(164, 118, 34, 0.36);
+  color: #160d04;
   padding: 0 2px;
-  border-radius: 2px;
+  border-bottom: 1.5px solid rgba(82, 52, 16, 0.6);
 }
 
 /* Empty State */
 .empty-state {
   text-align: center;
-  padding: 3rem 1.25rem;
-  border: 1.5px dashed rgba(122, 90, 42, 0.45);
-  border-radius: var(--radius-md);
-  background: rgba(246, 238, 219, 0.65);
-  box-shadow: inset 0 0 24px rgba(74, 49, 21, 0.1);
+  padding: 2.6rem 1.25rem;
+  border: 2px dashed rgba(68, 42, 16, 0.48);
+  background: rgba(214, 194, 152, 0.36);
+  transform: rotate(-0.8deg);
 }
 
 .empty-ornament {
   font-size: 2rem;
-  color: var(--gold-primary);
-  margin-bottom: 0.4rem;
+  color: var(--rust-gold-dark);
+  margin-bottom: 0.35rem;
 }
 
 .empty-title {
   margin: 0 0 0.35rem;
-  font-family: var(--font-display);
-  font-size: 1.55rem;
-  color: var(--ink-primary);
+  font-family: var(--font-rough-serif);
+  font-size: 1.45rem;
+  color: var(--ink-dark);
 }
 
 .empty-desc {
   margin: 0 auto 1.15rem;
   max-width: 44ch;
-  font-size: 0.93rem;
-  color: var(--ink-secondary);
+  font-size: 0.88rem;
+  color: var(--ink-faded);
 }
 
-/* Modal */
+/* Modal — Torn, mud-stained scrap of paper */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -657,27 +706,42 @@ mark.highlight {
   align-items: center;
   justify-content: center;
   padding: 1.25rem;
-  background: rgba(20, 13, 6, 0.68);
-  backdrop-filter: blur(2px);
+  background: rgba(14, 8, 3, 0.78);
   animation: fadeIn 150ms ease-out;
 }
 
 .modal-card {
+  position: relative;
   width: 100%;
   max-width: 520px;
-  background-color: var(--paper-white);
-  background-image:
-    var(--grit-svg),
-    radial-gradient(circle at 92% 90%, rgba(74, 49, 21, 0.24) 0%, transparent 40%),
-    radial-gradient(circle at 6% 8%, rgba(84, 56, 24, 0.18) 0%, transparent 36%),
-    linear-gradient(175deg, #f8f1e0 0%, #e7d9b8 100%);
-  border: 1.5px solid #7d5d2b;
-  border-radius: 6px 10px 7px 9px;
-  box-shadow:
-    var(--shadow-modal),
-    inset 0 0 36px rgba(68, 45, 18, 0.22);
+  transform: rotate(-1.35deg);
+  filter: drop-shadow(0 22px 32px rgba(0, 0, 0, 0.82));
+  animation: scrapDrop 180ms ease-out;
+}
+
+.modal-torn-backing {
+  position: absolute;
+  inset: -6px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(148deg, #b89f72 0%, #cfb88c 55%, #9c8150 100%);
+  clip-path: var(--torn-polygon);
+  filter: url(#torn-edge);
+}
+
+.modal-inner {
+  position: relative;
+  z-index: 1;
   overflow: hidden;
-  animation: slideUp 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  clip-path: var(--torn-polygon);
+  background-color: var(--paper-base);
+  background-image:
+    var(--grit-noise),
+    radial-gradient(ellipse at 92% 88%, rgba(56, 33, 12, 0.45) 0%, transparent 45%),
+    radial-gradient(ellipse at 8% 10%, rgba(68, 42, 16, 0.36) 0%, transparent 42%),
+    repeating-linear-gradient(180deg, transparent 0 28px, rgba(86, 102, 108, 0.18) 28px 29.5px),
+    linear-gradient(172deg, #f0e6cc 0%, #d8c399 100%);
+  box-shadow: inset 0 0 54px rgba(50, 29, 10, 0.48);
 }
 
 .modal-header {
@@ -685,53 +749,52 @@ mark.highlight {
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.25rem 1.5rem 1rem;
-  background: linear-gradient(180deg, rgba(226, 209, 171, 0.72) 0%, rgba(240, 229, 202, 0.52) 100%);
-  border-bottom: 1px solid var(--gold-hairline);
+  padding: 1.35rem 1.6rem 0.9rem;
+  border-bottom: 2px dashed rgba(68, 42, 16, 0.48);
 }
 
 .modal-kicker {
   margin: 0 0 0.15rem;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold-deep);
+  color: var(--rust-gold-dark);
   font-weight: 700;
 }
 
 .modal-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.65rem;
+  font-family: var(--font-rough-serif);
+  font-size: 1.55rem;
   font-weight: 700;
-  color: var(--ink-primary);
-  line-height: 1.15;
+  color: var(--ink-dark);
+  text-shadow: 1px 1px 1px var(--ink-smudge);
 }
 
 .modal-close-btn {
   width: 32px;
   height: 32px;
-  border: 1px solid var(--gold-muted);
-  border-radius: 50%;
-  background: rgba(248, 241, 224, 0.85);
-  color: var(--ink-secondary);
-  font-size: 1.35rem;
+  border: 2px dashed #4e3115;
+  border-radius: 3px 8px 2px 6px;
+  background: rgba(214, 193, 149, 0.72);
+  color: var(--ink-dark);
+  font-family: var(--font-typewriter);
+  font-size: 1.3rem;
+  font-weight: 700;
   line-height: 1;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+  transform: rotate(3deg);
 }
 
 .modal-close-btn:hover {
-  background: #e2d1aa;
-  border-color: var(--gold-primary);
-  color: var(--ink-primary);
+  background: rgba(168, 134, 78, 0.58);
 }
 
 .modal-form {
-  padding: 1.35rem 1.5rem 1.45rem;
+  padding: 1.25rem 1.6rem 1.55rem;
 }
 
 .form-group {
@@ -740,64 +803,70 @@ mark.highlight {
 
 .form-label {
   display: block;
-  margin-bottom: 0.4rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--ink-primary);
-  letter-spacing: 0.02em;
+  margin-bottom: 0.35rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-dark);
 }
 
 .form-input,
 .form-textarea {
   width: 100%;
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  color: var(--ink-primary);
-  background: rgba(251, 246, 232, 0.92);
-  border: 1.5px solid #9e7f42;
-  border-radius: var(--radius-sm);
-  padding: 0.65rem 0.8rem;
-  box-shadow: inset 1px 2px 5px rgba(68, 45, 18, 0.14);
-  transition: border-color var(--transition), box-shadow var(--transition);
+  font-family: var(--font-typewriter);
+  font-size: 0.92rem;
+  color: var(--ink-dark);
+  background-color: #efe5ca;
+  background-image:
+    var(--grit-noise),
+    radial-gradient(circle at 90% 85%, rgba(68, 42, 16, 0.18) 0%, transparent 45%);
+  border-style: solid dashed solid solid;
+  border-width: 2px 3px 2.5px 2px;
+  border-color: #4d3216;
+  border-radius: 2px 8px 3px 7px;
+  padding: 0.65rem 0.78rem;
+  box-shadow: inset 1px 2px 6px rgba(48, 28, 10, 0.25);
 }
 
 .form-textarea {
   resize: vertical;
-  min-height: 120px;
+  min-height: 125px;
   line-height: 1.55;
+  background-image:
+    var(--grit-noise),
+    repeating-linear-gradient(180deg, transparent 0 24px, rgba(86, 102, 108, 0.22) 24px 25.5px);
 }
 
 .form-input:focus,
 .form-textarea:focus {
   outline: none;
-  border-color: var(--gold-deep);
-  box-shadow:
-    inset 1px 2px 5px rgba(68, 45, 18, 0.14),
-    0 0 0 3px rgba(153, 114, 32, 0.22);
+  border-color: #2b1806;
 }
 
 .form-hint {
   margin: 0.35rem 0 0;
-  font-size: 0.8rem;
-  color: var(--gold-deep);
+  font-size: 0.78rem;
+  color: var(--rust-gold-dark);
+  font-weight: 700;
 }
 
 .form-error {
   margin: 0 0 1rem;
   padding: 0.55rem 0.75rem;
-  border-radius: var(--radius-sm);
-  background: var(--danger-bg);
-  border: 1px solid rgba(139, 38, 27, 0.35);
-  color: var(--danger);
-  font-size: 0.86rem;
+  border: 2px dashed var(--danger-ink);
+  background: rgba(154, 48, 32, 0.14);
+  color: var(--danger-ink);
+  font-size: 0.84rem;
+  font-weight: 700;
 }
 
 .modal-footer {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.7rem;
-  margin-top: 0.5rem;
+  gap: 0.85rem;
+  margin-top: 0.6rem;
 }
 
 /* Toast Notification */
@@ -806,14 +875,14 @@ mark.highlight {
   bottom: 1.5rem;
   right: 1.5rem;
   z-index: 200;
-  background: #2b1f12;
-  color: #f6ebd1;
-  border: 1px solid var(--gold-bright);
-  border-radius: var(--radius-sm);
-  padding: 0.72rem 1.1rem;
-  font-size: 0.88rem;
-  box-shadow: 0 10px 28px rgba(10, 6, 2, 0.45);
-  animation: slideUp 180ms ease-out;
+  background: #221409;
+  color: #ebdbb8;
+  border: 2px dashed #9b7328;
+  padding: 0.7rem 1.05rem;
+  font-family: var(--font-typewriter);
+  font-size: 0.84rem;
+  transform: rotate(-1.1deg);
+  box-shadow: 4px 5px 0 rgba(8, 4, 1, 0.65);
 }
 
 @keyframes fadeIn {
@@ -821,32 +890,28 @@ mark.highlight {
   to { opacity: 1; }
 }
 
-@keyframes slideUp {
+@keyframes scrapDrop {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: rotate(-2.8deg) translateY(10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: rotate(-1.35deg) translateY(0);
   }
 }
 
 @media (max-width: 640px) {
   body {
-    padding: 0.9rem 0.55rem 2.2rem;
+    padding: 1rem 0.55rem 2.2rem;
   }
 
   .page-frame {
-    transform: none;
+    transform: rotate(-0.35deg);
   }
 
   .container {
-    padding: 1.4rem 1.1rem 1.7rem;
-  }
-
-  .masthead-row {
-    align-items: flex-start;
+    padding: 1.55rem 1.15rem 1.85rem 1.45rem;
   }
 
   .masthead-actions {
@@ -857,13 +922,9 @@ mark.highlight {
     width: 100%;
   }
 
-  .entry-card {
-    padding: 0.95rem 1rem;
-  }
-
-  .entry-card:nth-child(odd),
-  .entry-card:nth-child(even) {
-    transform: none;
+  .entry-card:nth-child(n) {
+    margin-left: 0;
+    margin-right: 0;
   }
 
   .toast {
