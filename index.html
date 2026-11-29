@@ -3,277 +3,101 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Archival Compendium — Lotus from the Mud</title>
+  <title>Notes</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Inline SVG filters for organic torn edges & muddy earth grit -->
-  <svg width="0" height="0" class="svg-defs" aria-hidden="true">
-    <defs>
-      <filter id="torn-edge" x="-8%" y="-8%" width="116%" height="116%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="4" seed="14" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="11" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-      <filter id="lotus-glow" x="-40%" y="-40%" width="180%" height="180%">
-        <feGaussianBlur stdDeviation="8" result="blur" />
-        <feMerge>
-          <feMergeNode in="blur" />
-          <feMergeNode in="SourceGraphic" />
-        </feMerge>
-      </filter>
-    </defs>
-  </svg>
-
-  <!-- Living mud & lotus aura atmospheric backdrop -->
-  <div class="mud-world" aria-hidden="true">
-    <div class="lotus-aura-bloom"></div>
-    <svg class="mud-ripples-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMin slice">
+  <div class="sticky-lotus" aria-hidden="true">
+    <svg viewBox="0 0 240 200" fill="none">
       <defs>
-        <radialGradient id="pondAura" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#fff7db" stop-opacity="0.34" />
-          <stop offset="32%" stop-color="#dfb458" stop-opacity="0.18" />
-          <stop offset="70%" stop-color="#6a461c" stop-opacity="0.08" />
-          <stop offset="100%" stop-color="#1a1007" stop-opacity="0" />
+        <radialGradient id="lotusGlow" cx="50%" cy="54%" r="50%">
+          <stop offset="0%" stop-color="#f8cedb" stop-opacity="0.82" />
+          <stop offset="55%" stop-color="#f4b5c8" stop-opacity="0.38" />
+          <stop offset="100%" stop-color="#f4b5c8" stop-opacity="0" />
         </radialGradient>
+        <linearGradient id="petalOuter" x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stop-color="#fff0f4" />
+          <stop offset="52%" stop-color="#f5bfd0" />
+          <stop offset="100%" stop-color="#e59bb2" />
+        </linearGradient>
+        <linearGradient id="petalInner" x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="58%" stop-color="#f8cedb" />
+          <stop offset="100%" stop-color="#eba6bc" />
+        </linearGradient>
       </defs>
-      <rect width="1200" height="700" fill="url(#pondAura)" />
-      <ellipse cx="600" cy="350" rx="220" ry="52" fill="none" stroke="#c89f4c" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="28 14 12 10" />
-      <ellipse cx="600" cy="356" rx="350" ry="78" fill="none" stroke="#8b6229" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="42 20 18 14" />
-      <path d="M-40,260 Q220,215 470,255 T980,235 T1260,265" fill="none" stroke="#3c2510" stroke-opacity="0.45" stroke-width="18" />
-      <path d="M-20,520 Q300,485 610,530 T1240,505" fill="none" stroke="#2c1b0b" stroke-opacity="0.5" stroke-width="26" />
+      <circle cx="120" cy="108" r="114" fill="url(#lotusGlow)" />
+      <!-- Outer wide petals -->
+      <path d="M120,156 C70,156 26,128 18,88 C50,92 84,116 120,156 Z" fill="url(#petalOuter)" opacity="0.88" />
+      <path d="M120,156 C170,156 214,128 222,88 C190,92 156,116 120,156 Z" fill="url(#petalOuter)" opacity="0.88" />
+      <!-- Mid-outer petals -->
+      <path d="M120,156 C72,144 42,106 44,62 C72,76 96,110 120,156 Z" fill="url(#petalOuter)" opacity="0.94" />
+      <path d="M120,156 C168,144 198,106 196,62 C168,76 144,110 120,156 Z" fill="url(#petalOuter)" opacity="0.94" />
+      <!-- Inner petals -->
+      <path d="M120,156 C84,134 68,88 78,42 C98,64 108,104 120,156 Z" fill="url(#petalInner)" />
+      <path d="M120,156 C156,134 172,88 162,42 C142,64 132,104 120,156 Z" fill="url(#petalInner)" />
+      <!-- Center upright petal -->
+      <path d="M120,156 C96,116 98,64 120,26 C142,64 144,116 120,156 Z" fill="url(#petalInner)" stroke="#fff2f6" stroke-width="0.9" />
     </svg>
   </div>
 
-  <!-- Always-sticky center lotus emerging from mud behind scrolling notes -->
-  <div class="sticky-center-lotus" aria-hidden="true">
-    <div class="lotus-emblem">
-      <div class="lotus-inner-aura"></div>
-      <svg class="lotus-svg" viewBox="0 0 220 175" fill="none">
-        <defs>
-          <radialGradient id="coreLight" cx="50%" cy="62%" r="50%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
-            <stop offset="40%" stop-color="#ffe7a3" stop-opacity="0.88" />
-            <stop offset="75%" stop-color="#d49c37" stop-opacity="0.32" />
-            <stop offset="100%" stop-color="#5c3b16" stop-opacity="0" />
-          </radialGradient>
-          <linearGradient id="petalPure" x1="50%" y1="0%" x2="50%" y2="100%">
-            <stop offset="0%" stop-color="#fffdf8" />
-            <stop offset="58%" stop-color="#f8ebd0" />
-            <stop offset="100%" stop-color="#c9a567" />
-          </linearGradient>
-          <linearGradient id="petalGold" x1="50%" y1="0%" x2="50%" y2="100%">
-            <stop offset="0%" stop-color="#fff9e8" />
-            <stop offset="52%" stop-color="#f2d58a" />
-            <stop offset="100%" stop-color="#9e742d" />
-          </linearGradient>
-          <linearGradient id="mudPetal" x1="50%" y1="0%" x2="50%" y2="100%">
-            <stop offset="0%" stop-color="#dfd0b2" />
-            <stop offset="48%" stop-color="#8b683b" />
-            <stop offset="100%" stop-color="#38230f" />
-          </linearGradient>
-          <radialGradient id="mudBank" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#3c240e" />
-            <stop offset="68%" stop-color="#231407" />
-            <stop offset="100%" stop-color="#140b04" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-
-        <!-- Luminous aura rising from inside the mud -->
-        <ellipse cx="110" cy="108" rx="88" ry="52" fill="url(#coreLight)" />
-
-        <!-- Muddy pool & ripples at the base -->
-        <ellipse cx="110" cy="146" rx="84" ry="18" fill="url(#mudBank)" />
-        <ellipse cx="110" cy="144" rx="64" ry="11" fill="none" stroke="#e8c77b" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="18 8 10 6" />
-        <ellipse cx="110" cy="147" rx="86" ry="15" fill="none" stroke="#a67c37" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="24 12" />
-
-        <!-- Outer mud-kissed cradling sepals -->
-        <path d="M110,142 C82,135 56,112 52,82 C70,92 88,112 110,134 Z" fill="url(#mudPetal)" opacity="0.92" />
-        <path d="M110,142 C138,135 164,112 168,82 C150,92 132,112 110,134 Z" fill="url(#mudPetal)" opacity="0.92" />
-
-        <!-- Parting outer white petals (just beginning to open) -->
-        <path d="M110,138 C76,124 64,88 73,54 C88,68 99,96 110,130 Z" fill="url(#petalPure)" stroke="#d6b46c" stroke-width="0.7" />
-        <path d="M110,138 C144,124 156,88 147,54 C132,68 121,96 110,130 Z" fill="url(#petalPure)" stroke="#d6b46c" stroke-width="0.7" />
-
-        <!-- Inner softly glowing petals -->
-        <path d="M110,135 C86,114 83,76 92,40 C103,58 107,90 110,128 Z" fill="url(#petalGold)" opacity="0.95" />
-        <path d="M110,135 C134,114 137,76 128,40 C117,58 113,90 110,128 Z" fill="url(#petalGold)" opacity="0.95" />
-
-        <!-- Central bud tip just parting with golden light inside -->
-        <path d="M110,132 C94,102 97,58 110,28 C123,58 126,102 110,132 Z" fill="url(#petalPure)" stroke="#fff6db" stroke-width="0.8" />
-        <circle cx="110" cy="64" r="10" fill="#fff7d4" opacity="0.72" filter="url(#lotus-glow)" />
-        <circle cx="110" cy="60" r="3.5" fill="#ffffff" opacity="0.95" />
-      </svg>
-    </div>
-  </div>
-
-  <!-- Main unstructured flowing canvas -->
-  <div class="canvas-shell">
-    <header class="masthead">
-      <div class="masthead-free">
-        <p class="masthead-kicker">Born of Mud &amp; Quiet Light</p>
-        <h1 class="masthead-title">Archival Compendium</h1>
-        <p class="masthead-subtitle">
-          Notes gathered on weathered scraps, glowing up from the dark earth. Search freely, scribble a new thought, or export your merged JSON.
-        </p>
-      </div>
-
-      <div class="masthead-actions">
-        <button type="button" id="exportBtn" class="btn btn-gold" title="Merge original JSON with Local Storage entries and download data.json">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          <span>Export JSON</span>
-        </button>
+  <div class="app">
+    <header class="sticky-bar">
+      <div class="bar-row">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search..."
+          autocomplete="off"
+          aria-label="Search"
+        />
+        <button type="button" id="addEntryBtn" class="btn btn-primary" aria-label="Add" title="Add">+</button>
+        <button type="button" id="sortBtn" class="btn" aria-label="Sort" title="Sort">⇅</button>
+        <button type="button" id="exportBtn" class="btn" aria-label="Export JSON" title="Export JSON">Export</button>
       </div>
     </header>
 
-    <!-- Fallback Banner (only shown when local fetch is blocked, e.g. file:// protocol) -->
     <aside id="fileFallbackBanner" class="fallback-banner hidden" role="status">
-      <div class="fallback-text">
-        <strong>Local file blocked by browser:</strong>
-        <span>Automatic reading of <code>data.json</code> was blocked (common on <code>file://</code>). Pick <code>data.json</code> manually or host on GitHub Pages.</span>
-      </div>
-      <label class="btn btn-outline btn-sm file-picker-label">
-        Load data.json
-        <input type="file" id="manualFileInput" accept=".json,application/json" hidden />
-      </label>
+      <span>Load <code>data.json</code>:</span>
+      <input type="file" id="manualFileInput" accept=".json,application/json" />
     </aside>
 
-    <!-- Sticky Top Bar: Search Bar + Add (+) Button + Sort Button -->
-    <section class="controls-section sticky-top-bar" aria-label="Search, sort, and add entries">
-      <div class="search-action-row">
-        <div class="search-wrapper">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg>
-          <input
-            type="text"
-            id="searchInput"
-            class="search-input"
-            placeholder="sift through muddy notes by keyword..."
-            autocomplete="off"
-            aria-label="Filter items by keyword"
-          />
-          <button
-            type="button"
-            id="clearSearchBtn"
-            class="clear-search-btn hidden"
-            aria-label="Clear search query"
-            title="Clear search"
-          >
-            &times;
-          </button>
-        </div>
+    <main>
+      <div id="entriesList" class="entries-list" role="list"></div>
+      <p id="emptyState" class="empty-state hidden">No items found.</p>
 
-        <button
-          type="button"
-          id="addEntryBtn"
-          class="btn-plus"
-          aria-label="Add new JSON entry"
-          title="Add new entry"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
-            <line x1="12" y1="5" x2="12" y2="19" />
-            <line x1="5" y1="12" x2="19" y2="12" />
-          </svg>
-        </button>
-
-        <button
-          type="button"
-          id="sortBtn"
-          class="btn-sort"
-          aria-label="Sort entries"
-          title="Cycle sort order (Default / A-Z / Z-A)"
-        >
-          <span id="sortLabel">⇅</span>
-        </button>
-      </div>
-
-      <div class="meta-bar">
-        <span id="statusCount" class="meta-count">Gathering notes&hellip;</span>
-        <div class="meta-right">
-          <span id="localBadgeCount" class="meta-local hidden"></span>
-          <button type="button" id="clearLocalBtn" class="link-btn hidden" title="Remove entries saved only in browser Local Storage">
-            Clear local notes
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Unstructured, organic scattered notes scrolling over the sticky lotus -->
-    <main class="scrolling-notes-layer">
-      <div id="entriesList" class="entries-list" role="list" aria-live="polite"></div>
-
-      <div id="emptyState" class="empty-state hidden">
-        <div class="empty-ornament" aria-hidden="true">❀</div>
-        <h2 id="emptyStateTitle" class="empty-title">Nothing surfaced yet</h2>
-        <p id="emptyStateDesc" class="empty-desc">Try another keyword or tap the + petal beside the search bar to leave a new note.</p>
-        <button type="button" id="resetFilterBtn" class="btn btn-outline btn-sm hidden">Show all notes</button>
-      </div>
+      <nav id="pagination" class="pagination hidden" aria-label="Pagination">
+        <button type="button" id="prevPageBtn" class="btn">Prev</button>
+        <span id="pageInfo" class="page-info"></span>
+        <button type="button" id="nextPageBtn" class="btn">Next</button>
+      </nav>
     </main>
   </div>
 
-  <!-- Add Entry Modal (Floating luminous scrap over mud) -->
   <div id="modalOverlay" class="modal-overlay hidden" role="presentation">
-    <div
-      id="entryModal"
-      class="modal-card"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modalTitle"
-    >
-      <div class="modal-torn-backing" aria-hidden="true"></div>
-      <div class="modal-inner">
-        <div class="modal-header">
-          <div>
-            <p class="modal-kicker">Fresh Petal // Field Scrap</p>
-            <h2 id="modalTitle" class="modal-title">Add JSON Entry</h2>
-          </div>
-          <button type="button" id="closeModalBtn" class="modal-close-btn" aria-label="Close modal">
-            &times;
-          </button>
-        </div>
-
-        <form id="entryForm" class="modal-form" novalidate>
-          <div class="form-group">
-            <label for="entryKeyInput" class="form-label">JSON Key</label>
-            <input
-              type="text"
-              id="entryKeyInput"
-              class="form-input"
-              placeholder="e.g., M3-R5: Python Lambda Functions"
-              required
-            />
-            <p id="keyHint" class="form-hint hidden"></p>
-          </div>
-
-          <div class="form-group">
-            <label for="entryValueInput" class="form-label">Value</label>
-            <textarea
-              id="entryValueInput"
-              class="form-textarea"
-              rows="5"
-              placeholder="Write your note, definition, or JSON value..."
-              required
-            ></textarea>
-          </div>
-
-          <p id="formError" class="form-error hidden" role="alert"></p>
-
-          <div class="modal-footer">
-            <button type="button" id="cancelModalBtn" class="btn btn-outline">Cancel</button>
-            <button type="submit" class="btn btn-gold">Save Note</button>
-          </div>
-        </form>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add Entry</h2>
+        <button type="button" id="closeModalBtn" class="btn btn-sm" aria-label="Close">&times;</button>
       </div>
+      <form id="entryForm" novalidate>
+        <label class="field-label" for="entryKeyInput">Key</label>
+        <input type="text" id="entryKeyInput" class="field-input" required />
+        <p id="keyHint" class="form-hint hidden"></p>
+
+        <label class="field-label" for="entryValueInput">Value</label>
+        <textarea id="entryValueInput" class="field-input" rows="4" required></textarea>
+
+        <p id="formError" class="form-error hidden" role="alert"></p>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelModalBtn" class="btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
     </div>
   </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>

@@ -4,33 +4,26 @@
   const DATA_FILE_PATH = "./data.json";
   const STORAGE_KEY = "archival_compendium_local_entries_v1";
   const SORT_MODES = ["default", "asc", "desc"];
+  const PAGE_SIZE = 21;
 
-  /** @type {Record<string, unknown>} */
   let originalData = {};
-  /** @type {Record<string, string>} */
   let localEntries = {};
   let sortModeIndex = 0;
-  let toastTimer = null;
+  let currentPage = 1;
 
-  // DOM References
   const searchInput = document.getElementById("searchInput");
-  const clearSearchBtn = document.getElementById("clearSearchBtn");
   const addEntryBtn = document.getElementById("addEntryBtn");
   const sortBtn = document.getElementById("sortBtn");
-  const sortLabel = document.getElementById("sortLabel");
   const exportBtn = document.getElementById("exportBtn");
   const entriesList = document.getElementById("entriesList");
   const emptyState = document.getElementById("emptyState");
-  const emptyStateTitle = document.getElementById("emptyStateTitle");
-  const emptyStateDesc = document.getElementById("emptyStateDesc");
-  const resetFilterBtn = document.getElementById("resetFilterBtn");
-  const statusCount = document.getElementById("statusCount");
-  const localBadgeCount = document.getElementById("localBadgeCount");
-  const clearLocalBtn = document.getElementById("clearLocalBtn");
+  const pagination = document.getElementById("pagination");
+  const prevPageBtn = document.getElementById("prevPageBtn");
+  const nextPageBtn = document.getElementById("nextPageBtn");
+  const pageInfo = document.getElementById("pageInfo");
   const fileFallbackBanner = document.getElementById("fileFallbackBanner");
   const manualFileInput = document.getElementById("manualFileInput");
 
-  // Modal References
   const modalOverlay = document.getElementById("modalOverlay");
   const closeModalBtn = document.getElementById("closeModalBtn");
   const cancelModalBtn = document.getElementById("cancelModalBtn");
@@ -39,19 +32,14 @@
   const entryValueInput = document.getElementById("entryValueInput");
   const keyHint = document.getElementById("keyHint");
   const formError = document.getElementById("formError");
-  const toastEl = document.getElementById("toast");
 
   function isPlainObject(value) {
     return typeof value === "object" && value !== null && !Array.isArray(value);
   }
 
   function formatDisplayValue(value) {
-    if (typeof value === "string") {
-      return value;
-    }
-    if (value === null || value === undefined) {
-      return "";
-    }
+    if (typeof value === "string") return value;
+    if (value === null || value === undefined) return "";
     return JSON.stringify(value, null, 2);
   }
 
@@ -61,8 +49,7 @@
       if (!raw) return {};
       const parsed = JSON.parse(raw);
       return isPlainObject(parsed) ? parsed : {};
-    } catch (err) {
-      console.warn("Unable to read Local Storage entries:", err);
+    } catch {
       return {};
     }
   }
@@ -71,9 +58,7 @@
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
       return true;
-    } catch (err) {
-      console.error("Failed to save to Local Storage:", err);
-      showToast("Could not save to browser Local Storage.");
+    } catch {
       return false;
     }
   }
@@ -81,17 +66,12 @@
   async function loadInitialJson() {
     try {
       const response = await fetch(DATA_FILE_PATH, { cache: "no-store" });
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const parsed = await response.json();
-      if (!isPlainObject(parsed)) {
-        throw new Error("Expected a JSON object at the root of data.json.");
-      }
+      if (!isPlainObject(parsed)) throw new Error("Invalid JSON");
       originalData = parsed;
       fileFallbackBanner.classList.add("hidden");
-    } catch (err) {
-      console.warn("Could not automatically fetch data.json:", err);
+    } catch {
       originalData = {};
       fileFallbackBanner.classList.remove("hidden");
     }
@@ -127,20 +107,6 @@
     return list;
   }
 
-  function updateSortButtonUi() {
-    const mode = SORT_MODES[sortModeIndex];
-    if (mode === "asc") {
-      sortLabel.textContent = "A-Z";
-      sortBtn.title = "Sorted A–Z (tap for Z–A)";
-    } else if (mode === "desc") {
-      sortLabel.textContent = "Z-A";
-      sortBtn.title = "Sorted Z–A (tap for default order)";
-    } else {
-      sortLabel.textContent = "⇅";
-      sortBtn.title = "Default order (tap for A–Z)";
-    }
-  }
-
   function appendHighlightedText(parent, text, terms) {
     if (!terms.length || !text) {
       parent.textContent = text;
@@ -167,15 +133,11 @@
   }
 
   function render() {
-    updateSortButtonUi();
+    const mode = SORT_MODES[sortModeIndex];
+    sortBtn.textContent = mode === "asc" ? "A-Z" : mode === "desc" ? "Z-A" : "⇅";
 
     const query = searchInput.value.trim();
-    const terms = query
-      .toLowerCase()
-      .split(/\s+/)
-      .filter(Boolean);
-
-    clearSearchBtn.classList.toggle("hidden", searchInput.value.length === 0);
+    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
 
     const allEntries = getDisplayEntries();
     const filtered = allEntries.filter(({ key, valueText }) => {
@@ -184,46 +146,37 @@
       return terms.every((term) => haystack.includes(term));
     });
 
-    const totalCount = allEntries.length;
-    const localCount = Object.keys(localEntries).length;
-
-    if (terms.length) {
-      statusCount.textContent = `Showing ${filtered.length} of ${totalCount} ${totalCount === 1 ? "entry" : "entries"}`;
-    } else {
-      statusCount.textContent = `${totalCount} ${totalCount === 1 ? "entry" : "entries"} in index`;
-    }
-
-    if (localCount > 0) {
-      localBadgeCount.textContent = `${localCount} saved in Local Storage`;
-      localBadgeCount.classList.remove("hidden");
-      clearLocalBtn.classList.remove("hidden");
-    } else {
-      localBadgeCount.classList.add("hidden");
-      clearLocalBtn.classList.add("hidden");
-    }
-
     entriesList.innerHTML = "";
 
     if (filtered.length === 0) {
       emptyState.classList.remove("hidden");
-      if (totalCount === 0) {
-        emptyStateTitle.textContent = "Your compendium is empty";
-        emptyStateDesc.textContent = "Click the + button next to the search bar to add your first JSON key-value entry.";
-        resetFilterBtn.classList.add("hidden");
-      } else {
-        emptyStateTitle.textContent = "No matching entries found";
-        emptyStateDesc.textContent = `No items matched "${query}". Try another keyword or add a new entry.`;
-        resetFilterBtn.classList.remove("hidden");
-      }
+      pagination.classList.add("hidden");
       return;
     }
 
     emptyState.classList.add("hidden");
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    const startIndex = (currentPage - 1) * PAGE_SIZE;
+    const pageItems = filtered.slice(startIndex, startIndex + PAGE_SIZE);
+
+    if (totalPages > 1) {
+      pagination.classList.remove("hidden");
+      pageInfo.textContent = `${currentPage} / ${totalPages}`;
+      prevPageBtn.disabled = currentPage === 1;
+      nextPageBtn.disabled = currentPage === totalPages;
+    } else {
+      pagination.classList.add("hidden");
+    }
+
     const fragment = document.createDocumentFragment();
 
-    filtered.forEach(({ key, valueText, isLocal }) => {
+    pageItems.forEach(({ key, valueText, isLocal }) => {
       const card = document.createElement("article");
-      card.className = isLocal ? "entry-card entry-card--local" : "entry-card";
+      card.className = "entry-card";
       card.setAttribute("role", "listitem");
 
       const header = document.createElement("div");
@@ -235,24 +188,17 @@
       header.appendChild(title);
 
       if (isLocal) {
-        const badges = document.createElement("div");
-        badges.className = "entry-badges";
-
-        const badge = document.createElement("span");
-        badge.className = "badge-local";
-        badge.textContent = "Local";
-        badges.appendChild(badge);
-
         const removeBtn = document.createElement("button");
         removeBtn.type = "button";
         removeBtn.className = "entry-remove-btn";
-        removeBtn.title = "Remove from Local Storage";
-        removeBtn.setAttribute("aria-label", `Remove local entry ${key}`);
+        removeBtn.ariaLabel = `Remove ${key}`;
         removeBtn.textContent = "×";
-        removeBtn.addEventListener("click", () => removeLocalEntry(key));
-        badges.appendChild(removeBtn);
-
-        header.appendChild(badges);
+        removeBtn.addEventListener("click", () => {
+          delete localEntries[key];
+          saveLocalEntries(localEntries);
+          render();
+        });
+        header.appendChild(removeBtn);
       }
 
       const body = document.createElement("p");
@@ -267,20 +213,10 @@
     entriesList.appendChild(fragment);
   }
 
-  function removeLocalEntry(key) {
-    if (!(key in localEntries)) return;
-    delete localEntries[key];
-    saveLocalEntries(localEntries);
-    render();
-    showToast(`Removed "${key}" from Local Storage.`);
-  }
-
   function openModal() {
     entryForm.reset();
     formError.classList.add("hidden");
-    formError.textContent = "";
     keyHint.classList.add("hidden");
-    keyHint.textContent = "";
     modalOverlay.classList.remove("hidden");
     document.body.style.overflow = "hidden";
     window.setTimeout(() => entryKeyInput.focus(), 20);
@@ -292,48 +228,78 @@
     addEntryBtn.focus();
   }
 
-  function updateKeyHint() {
+  searchInput.addEventListener("input", () => {
+    currentPage = 1;
+    render();
+  });
+
+  prevPageBtn.addEventListener("click", () => {
+    if (currentPage > 1) {
+      currentPage -= 1;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  nextPageBtn.addEventListener("click", () => {
+    currentPage += 1;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  addEntryBtn.addEventListener("click", openModal);
+
+  sortBtn.addEventListener("click", () => {
+    sortModeIndex = (sortModeIndex + 1) % SORT_MODES.length;
+    currentPage = 1;
+    render();
+  });
+
+  closeModalBtn.addEventListener("click", closeModal);
+  cancelModalBtn.addEventListener("click", closeModal);
+
+  modalOverlay.addEventListener("click", (event) => {
+    if (event.target === modalOverlay) closeModal();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !modalOverlay.classList.contains("hidden")) {
+      closeModal();
+    }
+  });
+
+  entryKeyInput.addEventListener("input", () => {
     const key = entryKeyInput.value.trim();
     const merged = getMergedData();
     if (key && Object.prototype.hasOwnProperty.call(merged, key)) {
-      keyHint.textContent = "This key already exists in the index — submitting will update its value.";
+      keyHint.textContent = "Key exists; saving will update it.";
       keyHint.classList.remove("hidden");
     } else {
       keyHint.classList.add("hidden");
-      keyHint.textContent = "";
     }
-  }
+  });
 
-  function handleFormSubmit(event) {
+  entryForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const key = entryKeyInput.value.trim();
     const value = entryValueInput.value.trim();
 
-    if (!key) {
-      formError.textContent = "Please enter a JSON key.";
+    if (!key || !value) {
+      formError.textContent = "Both key and value are required.";
       formError.classList.remove("hidden");
-      entryKeyInput.focus();
-      return;
-    }
-
-    if (!value) {
-      formError.textContent = "Please enter a value for this key.";
-      formError.classList.remove("hidden");
-      entryValueInput.focus();
       return;
     }
 
     localEntries[key] = value;
     if (saveLocalEntries(localEntries)) {
+      currentPage = 1;
       closeModal();
       render();
-      showToast(`Saved "${key}" to Local Storage.`);
     }
-  }
+  });
 
-  function exportMergedJson() {
+  exportBtn.addEventListener("click", () => {
     const merged = getMergedData();
-    const entryCount = Object.keys(merged).length;
     const jsonString = `${JSON.stringify(merged, null, 2)}\n`;
     const blob = new Blob([jsonString], { type: "application/json;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -345,76 +311,6 @@
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-
-    showToast(`Exported data.json (${entryCount} ${entryCount === 1 ? "entry" : "entries"}).`);
-  }
-
-  function showToast(message) {
-    toastEl.textContent = message;
-    toastEl.classList.remove("hidden");
-    if (toastTimer) {
-      window.clearTimeout(toastTimer);
-    }
-    toastTimer = window.setTimeout(() => {
-      toastEl.classList.add("hidden");
-    }, 3200);
-  }
-
-  searchInput.addEventListener("input", render);
-
-  clearSearchBtn.addEventListener("click", () => {
-    searchInput.value = "";
-    searchInput.focus();
-    render();
-  });
-
-  resetFilterBtn.addEventListener("click", () => {
-    searchInput.value = "";
-    searchInput.focus();
-    render();
-  });
-
-  addEntryBtn.addEventListener("click", openModal);
-
-  sortBtn.addEventListener("click", () => {
-    sortModeIndex = (sortModeIndex + 1) % SORT_MODES.length;
-    render();
-    const mode = SORT_MODES[sortModeIndex];
-    if (mode === "asc") showToast("Sorted A–Z.");
-    else if (mode === "desc") showToast("Sorted Z–A.");
-    else showToast("Restored default order.");
-  });
-
-  closeModalBtn.addEventListener("click", closeModal);
-  cancelModalBtn.addEventListener("click", closeModal);
-
-  modalOverlay.addEventListener("click", (event) => {
-    if (event.target === modalOverlay) {
-      closeModal();
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !modalOverlay.classList.contains("hidden")) {
-      closeModal();
-    }
-  });
-
-  entryKeyInput.addEventListener("input", updateKeyHint);
-  entryForm.addEventListener("submit", handleFormSubmit);
-  exportBtn.addEventListener("click", exportMergedJson);
-
-  clearLocalBtn.addEventListener("click", () => {
-    const count = Object.keys(localEntries).length;
-    if (count === 0) return;
-    const confirmed = window.confirm(
-      `Remove all ${count} ${count === 1 ? "entry" : "entries"} saved in browser Local Storage? Original data.json entries will remain.`
-    );
-    if (!confirmed) return;
-    localEntries = {};
-    saveLocalEntries(localEntries);
-    render();
-    showToast("Cleared Local Storage additions.");
   });
 
   manualFileInput.addEventListener("change", async (event) => {
@@ -423,15 +319,11 @@
     try {
       const text = await file.text();
       const parsed = JSON.parse(text);
-      if (!isPlainObject(parsed)) {
-        throw new Error("Root value must be a JSON object.");
-      }
+      if (!isPlainObject(parsed)) throw new Error("Invalid JSON");
       originalData = parsed;
       fileFallbackBanner.classList.add("hidden");
+      currentPage = 1;
       render();
-      showToast(`Loaded ${Object.keys(parsed).length} entries from ${file.name}.`);
-    } catch (err) {
-      showToast(`Invalid JSON file: ${err.message}`);
     } finally {
       manualFileInput.value = "";
     }
