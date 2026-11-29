@@ -2,183 +2,212 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Archival Compendium — Salvaged Notes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Archival Compendium — Lotus from the Mud</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Pure inline SVG filters for jagged torn paper edges & mud grit -->
+  <!-- Inline SVG filters for organic torn edges & muddy earth grit -->
   <svg width="0" height="0" class="svg-defs" aria-hidden="true">
     <defs>
-      <filter id="torn-edge" x="-6%" y="-6%" width="112%" height="112%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="4" seed="7" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G" />
+      <filter id="torn-edge" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="4" seed="14" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="11" xChannelSelector="R" yChannelSelector="G" />
       </filter>
-      <filter id="rough-stamp" x="-8%" y="-8%" width="116%" height="116%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="3" seed="11" result="stampNoise" />
-        <feDisplacementMap in="SourceGraphic" in2="stampNoise" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+      <filter id="lotus-glow" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="8" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
       </filter>
     </defs>
   </svg>
 
-  <div class="page-frame">
-    <!-- Warped, torn paper silhouette behind readable content -->
-    <div class="torn-paper-backing" aria-hidden="true"></div>
-
-    <!-- Organic mud splatters, water rings, and dried dirt stains -->
-    <svg class="mud-overlay-svg" viewBox="0 0 900 1200" preserveAspectRatio="none" aria-hidden="true">
+  <!-- Living mud & lotus aura atmospheric backdrop -->
+  <div class="mud-world" aria-hidden="true">
+    <div class="lotus-aura-bloom"></div>
+    <svg class="mud-ripples-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMin slice">
       <defs>
-        <radialGradient id="mudGrad1" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#2e1b0a" stop-opacity="0.72" />
-          <stop offset="60%" stop-color="#4b2f14" stop-opacity="0.45" />
-          <stop offset="100%" stop-color="#5c3b1b" stop-opacity="0" />
-        </radialGradient>
-        <radialGradient id="mudGrad2" cx="45%" cy="45%" r="55%">
-          <stop offset="0%" stop-color="#3a230e" stop-opacity="0.68" />
-          <stop offset="68%" stop-color="#593818" stop-opacity="0.34" />
-          <stop offset="100%" stop-color="#6b4620" stop-opacity="0" />
+        <radialGradient id="pondAura" cx="50%" cy="22%" r="48%">
+          <stop offset="0%" stop-color="#fff7db" stop-opacity="0.34" />
+          <stop offset="32%" stop-color="#dfb458" stop-opacity="0.18" />
+          <stop offset="70%" stop-color="#6a461c" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#1a1007" stop-opacity="0" />
         </radialGradient>
       </defs>
-
-      <!-- Heavy corner mud smears -->
-      <path d="M-20,1030 C45,990 125,1015 170,1075 C215,1135 280,1140 310,1220 L-20,1220 Z" fill="url(#mudGrad1)" />
-      <path d="M680,-10 C720,45 785,60 825,105 C865,148 890,210 920,235 L920,-10 Z" fill="url(#mudGrad2)" />
-      <path d="M-15,-10 C40,20 85,55 72,115 C55,155 15,165 -15,180 Z" fill="url(#mudGrad2)" />
-
-      <!-- Dried mud splatter blobs -->
-      <path d="M128,184 C142,175 162,188 156,204 C150,218 122,216 118,198 Z" fill="#3a230e" opacity="0.34" />
-      <circle cx="174" cy="196" r="5" fill="#3a230e" opacity="0.38" />
-      <circle cx="105" cy="212" r="3.5" fill="#2d1a09" opacity="0.42" />
-      <circle cx="145" cy="224" r="2.5" fill="#3a230e" opacity="0.35" />
-
-      <path d="M758,415 C782,402 812,424 798,448 C786,466 748,458 746,435 Z" fill="#3f2711" opacity="0.32" />
-      <circle cx="814" cy="404" r="6" fill="#341e0b" opacity="0.36" />
-      <circle cx="734" cy="458" r="4" fill="#3f2711" opacity="0.3" />
-      <circle cx="826" cy="442" r="3" fill="#2b1908" opacity="0.42" />
-
-      <path d="M635,965 C665,942 715,958 708,996 C700,1030 644,1028 625,998 Z" fill="#38220d" opacity="0.28" />
-      <circle cx="722" cy="952" r="5.5" fill="#38220d" opacity="0.35" />
-      <circle cx="608" cy="1008" r="4" fill="#2e1b0a" opacity="0.32" />
-
-      <!-- Rain & muddy cup water rings -->
-      <ellipse cx="745" cy="185" rx="64" ry="58" fill="none" stroke="#4d3115" stroke-width="3.2" stroke-dasharray="14 4 28 3" opacity="0.34" />
-      <ellipse cx="747" cy="186" rx="59" ry="53" fill="none" stroke="#6c4720" stroke-width="1.4" opacity="0.22" />
-
-      <ellipse cx="185" cy="790" rx="52" ry="46" fill="none" stroke="#452b12" stroke-width="2.6" stroke-dasharray="18 5 9 4" opacity="0.28" />
-      <ellipse cx="465" cy="540" rx="88" ry="62" fill="#5c3d1e" opacity="0.09" />
+      <rect width="1200" height="700" fill="url(#pondAura)" />
+      <!-- Muddy pond ripples & organic silt ridges -->
+      <ellipse cx="600" cy="175" rx="210" ry="42" fill="none" stroke="#c89f4c" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="28 14 12 10" />
+      <ellipse cx="600" cy="182" rx="340" ry="66" fill="none" stroke="#8b6229" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="42 20 18 14" />
+      <path d="M-40,260 Q220,215 470,255 T980,235 T1260,265" fill="none" stroke="#3c2510" stroke-opacity="0.45" stroke-width="18" />
+      <path d="M-20,520 Q300,485 610,530 T1240,505" fill="none" stroke="#2c1b0b" stroke-opacity="0.5" stroke-width="26" />
     </svg>
+  </div>
 
-    <div class="container">
-      <!-- Weathered Header -->
-      <header class="masthead">
-        <div class="masthead-ornament" aria-hidden="true">
-          <span class="ornament-line"></span>
-          <span class="ornament-diamond">× ✦ ×</span>
-          <span class="ornament-line"></span>
+  <!-- Main unstructured flowing canvas -->
+  <div class="canvas-shell">
+    <!-- Opening Little Lotus emerging from mud with inner golden-white aura -->
+    <header class="masthead">
+      <div class="lotus-sanctuary">
+        <div class="lotus-emblem" aria-hidden="true">
+          <div class="lotus-inner-aura"></div>
+          <svg class="lotus-svg" viewBox="0 0 220 175" fill="none">
+            <defs>
+              <radialGradient id="coreLight" cx="50%" cy="62%" r="50%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+                <stop offset="40%" stop-color="#ffe7a3" stop-opacity="0.88" />
+                <stop offset="75%" stop-color="#d49c37" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#5c3b16" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="petalPure" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#fffdf8" />
+                <stop offset="58%" stop-color="#f8ebd0" />
+                <stop offset="100%" stop-color="#c9a567" />
+              </linearGradient>
+              <linearGradient id="petalGold" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#fff9e8" />
+                <stop offset="52%" stop-color="#f2d58a" />
+                <stop offset="100%" stop-color="#9e742d" />
+              </linearGradient>
+              <linearGradient id="mudPetal" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#dfd0b2" />
+                <stop offset="48%" stop-color="#8b683b" />
+                <stop offset="100%" stop-color="#38230f" />
+              </linearGradient>
+              <radialGradient id="mudBank" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#3c240e" />
+                <stop offset="68%" stop-color="#231407" />
+                <stop offset="100%" stop-color="#140b04" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Luminous aura rising from inside the mud -->
+            <ellipse cx="110" cy="108" rx="88" ry="52" fill="url(#coreLight)" />
+
+            <!-- Muddy pool & ripples at the base -->
+            <ellipse cx="110" cy="146" rx="84" ry="18" fill="url(#mudBank)" />
+            <ellipse cx="110" cy="144" rx="64" ry="11" fill="none" stroke="#e8c77b" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="18 8 10 6" />
+            <ellipse cx="110" cy="147" rx="86" ry="15" fill="none" stroke="#a67c37" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="24 12" />
+
+            <!-- Outer mud-kissed cradling sepals -->
+            <path d="M110,142 C82,135 56,112 52,82 C70,92 88,112 110,134 Z" fill="url(#mudPetal)" opacity="0.92" />
+            <path d="M110,142 C138,135 164,112 168,82 C150,92 132,112 110,134 Z" fill="url(#mudPetal)" opacity="0.92" />
+
+            <!-- Parting outer white petals (just beginning to open) -->
+            <path d="M110,138 C76,124 64,88 73,54 C88,68 99,96 110,130 Z" fill="url(#petalPure)" stroke="#d6b46c" stroke-width="0.7" />
+            <path d="M110,138 C144,124 156,88 147,54 C132,68 121,96 110,130 Z" fill="url(#petalPure)" stroke="#d6b46c" stroke-width="0.7" />
+
+            <!-- Inner softly glowing petals -->
+            <path d="M110,135 C86,114 83,76 92,40 C103,58 107,90 110,128 Z" fill="url(#petalGold)" opacity="0.95" />
+            <path d="M110,135 C134,114 137,76 128,40 C117,58 113,90 110,128 Z" fill="url(#petalGold)" opacity="0.95" />
+
+            <!-- Central bud tip just parting with golden light inside -->
+            <path d="M110,132 C94,102 97,58 110,28 C123,58 126,102 110,132 Z" fill="url(#petalPure)" stroke="#fff6db" stroke-width="0.8" />
+            <circle cx="110" cy="64" r="10" fill="#fff7d4" opacity="0.72" filter="url(#lotus-glow)" />
+            <circle cx="110" cy="60" r="3.5" fill="#ffffff" opacity="0.95" />
+          </svg>
         </div>
 
-        <div class="masthead-row">
-          <div class="masthead-titles">
-            <p class="masthead-kicker">Salvaged Field Notes // Rain-Soaked</p>
-            <h1 class="masthead-title">Archival Compendium</h1>
-          </div>
-
-          <div class="masthead-actions">
-            <button type="button" id="exportBtn" class="btn btn-gold" title="Merge original JSON with Local Storage entries and download data.json">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-                <path d="M21 15v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <span>Export JSON</span>
-            </button>
-          </div>
+        <div class="masthead-free">
+          <p class="masthead-kicker">Born of Mud &amp; Quiet Light</p>
+          <h1 class="masthead-title">Archival Compendium</h1>
+          <p class="masthead-subtitle">
+            Notes gathered on weathered scraps, glowing up from the dark earth. Search freely, scribble a new thought, or export your merged JSON.
+          </p>
         </div>
 
-        <p class="masthead-subtitle">
-          Mud-stained index pulled from local JSON scraps. Jot new entries into browser storage and salvage a merged file anytime.
-        </p>
-      </header>
-
-      <!-- Fallback Banner (only shown when local fetch is blocked, e.g. file:// protocol) -->
-      <aside id="fileFallbackBanner" class="fallback-banner hidden" role="status">
-        <div class="fallback-text">
-          <strong>Local file access blocked:</strong>
-          <span>Browser prevented reading <code>data.json</code> directly (common under <code>file://</code>). Pick <code>data.json</code> manually or run a local server.</span>
-        </div>
-        <label class="btn btn-outline btn-sm file-picker-label">
-          Load data.json
-          <input type="file" id="manualFileInput" accept=".json,application/json" hidden />
-        </label>
-      </aside>
-
-      <!-- Search Bar + Adjacent Plus Button -->
-      <section class="controls-section" aria-label="Search and add entries">
-        <div class="search-action-row">
-          <div class="search-wrapper">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        <div class="masthead-actions">
+          <button type="button" id="exportBtn" class="btn btn-gold" title="Merge original JSON with Local Storage entries and download data.json">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
-            <input
-              type="text"
-              id="searchInput"
-              class="search-input"
-              placeholder="dig through smudged notes by keyword..."
-              autocomplete="off"
-              aria-label="Filter items by keyword"
-            />
-            <button
-              type="button"
-              id="clearSearchBtn"
-              class="clear-search-btn hidden"
-              aria-label="Clear search query"
-              title="Clear search"
-            >
-              &times;
-            </button>
-          </div>
+            <span>Export JSON</span>
+          </button>
+        </div>
+      </div>
+    </header>
 
+    <!-- Fallback Banner (only shown when local fetch is blocked, e.g. file:// protocol) -->
+    <aside id="fileFallbackBanner" class="fallback-banner hidden" role="status">
+      <div class="fallback-text">
+        <strong>Local file blocked by browser:</strong>
+        <span>Automatic reading of <code>data.json</code> was blocked (common on <code>file://</code>). Pick <code>data.json</code> manually or host on GitHub Pages.</span>
+      </div>
+      <label class="btn btn-outline btn-sm file-picker-label">
+        Load data.json
+        <input type="file" id="manualFileInput" accept=".json,application/json" hidden />
+      </label>
+    </aside>
+
+    <!-- Search Bar + Adjacent Plus Button -->
+    <section class="controls-section" aria-label="Search and add entries">
+      <div class="search-action-row">
+        <div class="search-wrapper">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="sift through muddy notes by keyword..."
+            autocomplete="off"
+            aria-label="Filter items by keyword"
+          />
           <button
             type="button"
-            id="addEntryBtn"
-            class="btn-plus"
-            aria-label="Add new JSON entry"
-            title="Add new entry"
+            id="clearSearchBtn"
+            class="clear-search-btn hidden"
+            aria-label="Clear search query"
+            title="Clear search"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true">
-              <line x1="12" y1="5" x2="12" y2="19" />
-              <line x1="5" y1="12" x2="19" y2="12" />
-            </svg>
+            &times;
           </button>
         </div>
 
-        <div class="meta-bar">
-          <span id="statusCount" class="meta-count">Scanning scraps&hellip;</span>
-          <div class="meta-right">
-            <span id="localBadgeCount" class="meta-local hidden"></span>
-            <button type="button" id="clearLocalBtn" class="link-btn hidden" title="Remove entries saved only in browser Local Storage">
-              Scrape local notes
-            </button>
-          </div>
-        </div>
-      </section>
+        <button
+          type="button"
+          id="addEntryBtn"
+          class="btn-plus"
+          aria-label="Add new JSON entry"
+          title="Add new entry"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+        </button>
+      </div>
 
-      <!-- Entries List -->
-      <main>
-        <div id="entriesList" class="entries-list" role="list" aria-live="polite"></div>
-
-        <div id="emptyState" class="empty-state hidden">
-          <div class="empty-ornament" aria-hidden="true">✗</div>
-          <h2 id="emptyStateTitle" class="empty-title">Nothing legible here</h2>
-          <p id="emptyStateDesc" class="empty-desc">Try another keyword or stamp a new entry with the + scrap above.</p>
-          <button type="button" id="resetFilterBtn" class="btn btn-outline btn-sm hidden">Show all entries</button>
+      <div class="meta-bar">
+        <span id="statusCount" class="meta-count">Gathering notes&hellip;</span>
+        <div class="meta-right">
+          <span id="localBadgeCount" class="meta-local hidden"></span>
+          <button type="button" id="clearLocalBtn" class="link-btn hidden" title="Remove entries saved only in browser Local Storage">
+            Clear local notes
+          </button>
         </div>
-      </main>
-    </div>
+      </div>
+    </section>
+
+    <!-- Unstructured, organic scattered notes -->
+    <main>
+      <div id="entriesList" class="entries-list" role="list" aria-live="polite"></div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-ornament" aria-hidden="true">❀</div>
+        <h2 id="emptyStateTitle" class="empty-title">Nothing surfaced yet</h2>
+        <p id="emptyStateDesc" class="empty-desc">Try another keyword or tap the + petal beside the search bar to leave a new note.</p>
+        <button type="button" id="resetFilterBtn" class="btn btn-outline btn-sm hidden">Show all notes</button>
+      </div>
+    </main>
   </div>
 
-  <!-- Add Entry Modal (Torn Mud-Stained Scrap) -->
+  <!-- Add Entry Modal (Floating luminous scrap over mud) -->
   <div id="modalOverlay" class="modal-overlay hidden" role="presentation">
     <div
       id="entryModal"
@@ -191,7 +220,7 @@
       <div class="modal-inner">
         <div class="modal-header">
           <div>
-            <p class="modal-kicker">Torn Scrap // Margin Note</p>
+            <p class="modal-kicker">Fresh Petal // Field Scrap</p>
             <h2 id="modalTitle" class="modal-title">Add JSON Entry</h2>
           </div>
           <button type="button" id="closeModalBtn" class="modal-close-btn" aria-label="Close modal">
@@ -218,7 +247,7 @@
               id="entryValueInput"
               class="form-textarea"
               rows="5"
-              placeholder="Scribble the description, notes, or JSON value..."
+              placeholder="Write your note, definition, or JSON value..."
               required
             ></textarea>
           </div>
@@ -226,8 +255,8 @@
           <p id="formError" class="form-error hidden" role="alert"></p>
 
           <div class="modal-footer">
-            <button type="button" id="cancelModalBtn" class="btn btn-outline">Discard</button>
-            <button type="submit" class="btn btn-gold">Stamp Note</button>
+            <button type="button" id="cancelModalBtn" class="btn btn-outline">Cancel</button>
+            <button type="submit" class="btn btn-gold">Save Note</button>
           </div>
         </form>
       </div>
