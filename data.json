@@ -1,0 +1,12 @@
+{
+  "M1-R5: IT Tools & Network Basics": "Covers computer fundamentals, operating systems, LibreOffice (Writer, Calc, Impress), internet protocols, digital financial tools, and e-governance services.",
+  "M2-R5: Web Designing & Publishing": "Focuses on HTML5 semantic markup, CSS3 layouts (Flexbox, Grid), responsive design, JavaScript basics, and AngularJS fundamentals.",
+  "M3-R5: Programming through Python": "Teaches algorithms, flowcharts, Python data structures (lists, tuples, dictionaries, sets), functions, file handling, and NumPy arrays.",
+  "M4-R5: Internet of Things (IoT)": "Explores IoT architecture, sensors and actuators, Arduino/microcontroller interfacing, communication protocols (MQTT, HTTP), and smart applications.",
+  "HTTP Status 200 & 404": "200 OK indicates a successful HTTP request; 404 Not Found means the requested resource could not be located on the server.",
+  "LibreOffice Calc: VLOOKUP": "Searches for a key value in the first column of a range and returns a corresponding value from a specified column index in the same row.",
+  "Python Dictionary Comprehension": "Concise syntax {k: v for k, v in iterable} used to construct key-value mappings cleanly in a single readable expression.",
+  "OSI Model Layers": "Seven-layer networking framework: Physical, Data Link, Network, Transport, Session, Presentation, and Application.",
+  "Arduino digitalWrite()": "Sets a configured digital pin to either HIGH (5V/3.3V) or LOW (0V) to drive LEDs, relays, or other digital actuators.",
+  "Semantic HTML5 Elements": "Tags such as <header>, <nav>, <main>, <article>, <section>, and <footer> that convey structural meaning to browsers and assistive technologies."
+}

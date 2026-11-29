@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archival Compendium — Vintage JSON Index</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-frame">
+    <div class="container">
+      <!-- Vintage Header -->
+      <header class="masthead">
+        <div class="masthead-ornament" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <span class="ornament-diamond">◆</span>
+          <span class="ornament-line"></span>
+        </div>
+
+        <div class="masthead-row">
+          <div class="masthead-titles">
+            <p class="masthead-kicker">Personal Reference Index</p>
+            <h1 class="masthead-title">Archival Compendium</h1>
+          </div>
+
+          <div class="masthead-actions">
+            <button type="button" id="exportBtn" class="btn btn-gold" title="Merge original JSON with Local Storage entries and download data.json">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Export JSON</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="masthead-subtitle">
+          Browse entries from your local repository JSON, capture new notes into browser storage, and export a merged file anytime.
+        </p>
+      </header>
+
+      <!-- Fallback Banner (only shown when local fetch is blocked, e.g. file:// protocol) -->
+      <aside id="fileFallbackBanner" class="fallback-banner hidden" role="status">
+        <div class="fallback-text">
+          <strong>Local file access restricted:</strong>
+          <span>Your browser blocked automatic loading of <code>data.json</code> (common when opening via <code>file://</code>). Select <code>data.json</code> manually or serve via a local HTTP server.</span>
+        </div>
+        <label class="btn btn-outline btn-sm file-picker-label">
+          Load data.json
+          <input type="file" id="manualFileInput" accept=".json,application/json" hidden />
+        </label>
+      </aside>
+
+      <!-- Search Bar + Adjacent Plus Button -->
+      <section class="controls-section" aria-label="Search and add entries">
+        <div class="search-action-row">
+          <div class="search-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search keys or descriptions by keyword..."
+              autocomplete="off"
+              aria-label="Filter items by keyword"
+            />
+            <button
+              type="button"
+              id="clearSearchBtn"
+              class="clear-search-btn hidden"
+              aria-label="Clear search query"
+              title="Clear search"
+            >
+              &times;
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="addEntryBtn"
+            class="btn-plus"
+            aria-label="Add new JSON entry"
+            title="Add new entry"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="meta-bar">
+          <span id="statusCount" class="meta-count">Loading entries&hellip;</span>
+          <div class="meta-right">
+            <span id="localBadgeCount" class="meta-local hidden"></span>
+            <button type="button" id="clearLocalBtn" class="link-btn hidden" title="Remove entries saved only in browser Local Storage">
+              Clear local additions
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Entries List -->
+      <main>
+        <div id="entriesList" class="entries-list" role="list" aria-live="polite"></div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <div class="empty-ornament" aria-hidden="true">❧</div>
+          <h2 id="emptyStateTitle" class="empty-title">No matching entries found</h2>
+          <p id="emptyStateDesc" class="empty-desc">Try a different keyword or add a new entry using the plus button above.</p>
+          <button type="button" id="resetFilterBtn" class="btn btn-outline btn-sm hidden">Show all entries</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Entry Modal -->
+  <div id="modalOverlay" class="modal-overlay hidden" role="presentation">
+    <div
+      id="entryModal"
+      class="modal-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">New Archive Record</p>
+          <h2 id="modalTitle" class="modal-title">Add JSON Entry</h2>
+        </div>
+        <button type="button" id="closeModalBtn" class="modal-close-btn" aria-label="Close modal">
+          &times;
+        </button>
+      </div>
+
+      <form id="entryForm" class="modal-form" novalidate>
+        <div class="form-group">
+          <label for="entryKeyInput" class="form-label">JSON Key</label>
+          <input
+            type="text"
+            id="entryKeyInput"
+            class="form-input"
+            placeholder="e.g., M3-R5: Python Lambda Functions"
+            required
+          />
+          <p id="keyHint" class="form-hint hidden"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="entryValueInput" class="form-label">Value</label>
+          <textarea
+            id="entryValueInput"
+            class="form-textarea"
+            rows="5"
+            placeholder="Enter the description, notes, or JSON value text..."
+            required
+          ></textarea>
+        </div>
+
+        <p id="formError" class="form-error hidden" role="alert"></p>
+
+        <div class="modal-footer">
+          <button type="button" id="cancelModalBtn" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-gold">Save to Index</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
