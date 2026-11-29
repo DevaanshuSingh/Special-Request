@@ -1,12 +1,10 @@
 :root {
-  /* Deep organic mud & dark earth */
   --mud-abyss: #120b05;
   --mud-deep: #1e1309;
   --mud-rich: #2f1e0e;
   --mud-wet: #452c15;
   --mud-silt: #5e3e1f;
 
-  /* Luminous lotus white & golden aura */
   --lotus-white: #fdfaf0;
   --lotus-cream: #f4ebd2;
   --lotus-stained: #decba2;
@@ -14,7 +12,6 @@
   --lotus-amber: #c6912f;
   --lotus-bronze: #7e571b;
 
-  /* Ink tones */
   --ink-dark: #23170b;
   --ink-body: #382513;
   --ink-soft: #63482b;
@@ -47,7 +44,6 @@
 
 html {
   font-size: 16px;
-  overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -63,15 +59,13 @@ html {
   display: none !important;
 }
 
-/* Open, unstructured muddy pond-earth canvas */
 body {
   margin: 0;
   min-height: 100vh;
-  overflow-x: hidden;
   background-color: var(--mud-abyss);
   background-image:
     var(--grit-svg),
-    radial-gradient(ellipse 68% 42% at 50% 10%, rgba(230, 186, 88, 0.19) 0%, rgba(126, 87, 27, 0.14) 36%, transparent 72%),
+    radial-gradient(ellipse 68% 42% at 50% 50%, rgba(230, 186, 88, 0.16) 0%, rgba(126, 87, 27, 0.12) 38%, transparent 72%),
     radial-gradient(ellipse 55% 40% at 14% 34%, rgba(69, 44, 21, 0.72) 0%, transparent 65%),
     radial-gradient(ellipse 52% 42% at 86% 48%, rgba(58, 36, 15, 0.7) 0%, transparent 66%),
     radial-gradient(ellipse 65% 44% at 40% 88%, rgba(72, 46, 20, 0.65) 0%, transparent 68%),
@@ -79,7 +73,7 @@ body {
   color: var(--ink-dark);
   font-family: var(--font-mono);
   line-height: 1.58;
-  padding: 0.9rem 0.95rem 4rem;
+  padding: 0 0.95rem 4.5rem;
 }
 
 /* Full-bleed atmospheric backdrop */
@@ -92,21 +86,20 @@ body {
 }
 
 .lotus-aura-bloom {
-  position: absolute;
-  top: -80px;
-  left: 0;
-  right: 0;
-  margin: 0 auto;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   width: min(680px, 120vw);
   height: 440px;
   background: radial-gradient(
-    ellipse at 50% 44%,
-    rgba(255, 248, 214, 0.28) 0%,
-    rgba(230, 186, 88, 0.18) 28%,
-    rgba(148, 102, 34, 0.08) 54%,
-    transparent 76%
+    ellipse at 50% 50%,
+    rgba(255, 248, 214, 0.24) 0%,
+    rgba(230, 186, 88, 0.15) 32%,
+    rgba(148, 102, 34, 0.06) 58%,
+    transparent 78%
   );
-  animation: lotusAura 6s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .mud-ripples-svg {
@@ -115,33 +108,23 @@ body {
   opacity: 0.9;
 }
 
-/* Main open canvas (no rigid box container!) */
-.canvas-shell {
-  position: relative;
-  z-index: 2;
-  max-width: 960px;
-  margin: 0 auto;
-}
-
-/* Lotus Hero & Unstructured Masthead */
-.masthead {
-  position: relative;
-  margin-bottom: 1.5rem;
-}
-
-.lotus-sanctuary {
+/* Always-sticky lotus centered behind scrolling content */
+.sticky-center-lotus {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: 0.7rem;
+  justify-content: center;
 }
 
 .lotus-emblem {
   position: relative;
-  width: min(210px, 56vw);
+  width: min(250px, 64vw);
   height: auto;
-  margin-bottom: -0.35rem;
 }
 
 .lotus-inner-aura {
@@ -150,7 +133,7 @@ body {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 249, 218, 0.56) 0%,
+    rgba(255, 249, 218, 0.58) 0%,
     rgba(230, 186, 88, 0.28) 46%,
     transparent 74%
   );
@@ -165,7 +148,28 @@ body {
   display: block;
   width: 100%;
   height: auto;
+  opacity: 0.52;
   filter: drop-shadow(0 8px 18px rgba(10, 5, 1, 0.65));
+}
+
+/* Main open canvas */
+.canvas-shell {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.masthead {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.7rem;
+  padding-top: 1rem;
+  margin-bottom: 1.1rem;
 }
 
 .masthead-free {
@@ -207,10 +211,9 @@ body {
 }
 
 .masthead-actions {
-  margin-top: 0.35rem;
+  margin-top: 0.25rem;
 }
 
-/* Tactile buttons (mobile-friendly >= 44px touch height) */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -231,6 +234,7 @@ body {
 
 .btn:focus-visible,
 .btn-plus:focus-visible,
+.btn-sort:focus-visible,
 .search-input:focus-visible,
 .form-input:focus-visible,
 .form-textarea:focus-visible,
@@ -242,7 +246,6 @@ body {
   outline-offset: 2px;
 }
 
-/* Lotus-gold glowing clay stamp button */
 .btn-gold {
   background:
     var(--grit-svg),
@@ -290,8 +293,9 @@ body {
   flex-shrink: 0;
 }
 
-/* Fallback Banner */
 .fallback-banner {
+  position: relative;
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -303,7 +307,7 @@ body {
   border: 1.5px dashed #63421c;
   border-radius: var(--scrap-shape-b);
   padding: 0.85rem 1rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
   font-size: 0.84rem;
   color: var(--ink-body);
   box-shadow: 0 8px 22px rgba(8, 4, 1, 0.55);
@@ -316,16 +320,27 @@ body {
   font-weight: 700;
 }
 
-/* Search Bar + Adjacent Plus Button (Mobile-first crisp alignment, organic crooked edges) */
-.controls-section {
+/* Sticky Top Bar: Search + Plus + Sort */
+.sticky-top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   margin: 0 auto 1.35rem;
-  max-width: 720px;
+  max-width: 740px;
+  padding: 0.75rem 0.4rem 0.65rem;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 11, 5, 0.95) 0%,
+    rgba(24, 15, 7, 0.9) 78%,
+    rgba(18, 11, 5, 0) 100%
+  );
+  backdrop-filter: blur(4px);
 }
 
 .search-action-row {
   display: flex;
   align-items: stretch;
-  gap: 0.6rem;
+  gap: 0.55rem;
 }
 
 .search-wrapper {
@@ -346,7 +361,6 @@ body {
   pointer-events: none;
 }
 
-/* 16px font-size prevents iOS Safari auto-zoom on tap */
 .search-input {
   width: 100%;
   min-width: 0;
@@ -399,27 +413,30 @@ body {
   justify-content: center;
 }
 
-/* Plus Button directly to the right of the search bar — glowing golden petal stamp */
-.btn-plus {
-  width: 50px;
+.btn-plus,
+.btn-sort {
+  width: 48px;
   min-height: 48px;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 18px 4px 16px 6px / 6px 16px 4px 18px;
   border: 1.5px solid #f7e4ac;
+  color: #1f1306;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-plus {
+  border-radius: 18px 4px 16px 6px / 6px 16px 4px 18px;
   background:
     var(--grit-svg),
     linear-gradient(140deg, #f2d78c 0%, #c6912f 56%, #7e571b 100%);
-  color: #1f1306;
-  cursor: pointer;
   transform: rotate(2.2deg);
   box-shadow:
     0 0 22px rgba(230, 186, 88, 0.34),
     0 6px 16px rgba(8, 4, 1, 0.65);
-  transition: transform 150ms ease, box-shadow 150ms ease;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .btn-plus svg {
@@ -438,6 +455,28 @@ body {
   transform: scale(0.96);
 }
 
+.btn-sort {
+  border-radius: 5px 17px 6px 14px / 15px 5px 17px 6px;
+  background:
+    var(--grit-svg),
+    linear-gradient(145deg, #f9f2df 0%, #dec795 62%, #b08b49 100%);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  transform: rotate(-1.8deg);
+  box-shadow:
+    0 0 18px rgba(230, 186, 88, 0.2),
+    0 6px 16px rgba(8, 4, 1, 0.65);
+}
+
+.btn-sort:hover {
+  transform: rotate(-0.5deg) translateY(-1px);
+}
+
+.btn-sort:active {
+  transform: scale(0.96);
+}
+
 /* Status & Meta Bar */
 .meta-bar {
   display: flex;
@@ -445,9 +484,9 @@ body {
   justify-content: space-between;
   gap: 0.6rem;
   flex-wrap: wrap;
-  margin-top: 0.75rem;
+  margin-top: 0.65rem;
   padding: 0 0.25rem;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--ink-light-muted);
 }
 
@@ -482,7 +521,12 @@ body {
   cursor: pointer;
 }
 
-/* Unstructured Floating Muddy-Edged Scraps with Soft Lotus Aura */
+/* Scrolling notes layer over the fixed center lotus */
+.scrolling-notes-layer {
+  position: relative;
+  z-index: 4;
+}
+
 .entries-list {
   display: flex;
   flex-direction: column;
@@ -495,14 +539,13 @@ body {
   width: 100%;
   padding: 1.15rem 1.25rem 1.2rem;
   color: var(--ink-dark);
-  background-color: var(--lotus-cream);
+  background-color: rgba(244, 235, 210, 0.92);
   background-image:
     var(--grit-svg),
-    /* Warm lotus aura catching the inner edge, muddy stain on outer corners */
     radial-gradient(ellipse 65% 55% at 15% 15%, rgba(255, 252, 240, 0.72) 0%, transparent 65%),
     radial-gradient(ellipse 46% 36% at 96% 94%, rgba(62, 37, 14, 0.34) 0%, transparent 62%),
     radial-gradient(ellipse 32% 28% at 4% 90%, rgba(74, 46, 19, 0.26) 0%, transparent 60%),
-    linear-gradient(166deg, #fbf6e8 0%, #eadbbf 65%, #d6bf95 100%);
+    linear-gradient(166deg, rgba(251, 246, 232, 0.94) 0%, rgba(234, 219, 191, 0.92) 65%, rgba(214, 191, 149, 0.92) 100%);
   border: 1.5px solid rgba(94, 62, 31, 0.68);
   box-shadow:
     inset 0 0 28px rgba(68, 42, 16, 0.22),
@@ -511,7 +554,6 @@ body {
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
-/* Organic asymmetric shapes, staggered widths & gentle tilts */
 .entry-card:nth-child(4n+1) {
   border-radius: var(--scrap-shape-a);
   transform: rotate(-0.55deg);
@@ -545,7 +587,7 @@ body {
     var(--grit-svg),
     radial-gradient(ellipse 68% 60% at 22% 18%, rgba(255, 250, 224, 0.85) 0%, transparent 68%),
     radial-gradient(ellipse 40% 34% at 95% 92%, rgba(74, 46, 19, 0.28) 0%, transparent 60%),
-    linear-gradient(164deg, #fffbef 0%, #f3e4bd 68%, #dec388 100%);
+    linear-gradient(164deg, rgba(255, 251, 239, 0.95) 0%, rgba(243, 228, 189, 0.93) 68%, rgba(222, 195, 136, 0.93) 100%);
   box-shadow:
     inset 0 0 22px rgba(132, 92, 28, 0.18),
     0 0 28px rgba(242, 206, 120, 0.26),
@@ -635,7 +677,7 @@ mark.highlight {
   padding: 2.5rem 1.25rem;
   border: 1.5px dashed rgba(230, 186, 88, 0.42);
   border-radius: var(--scrap-shape-b);
-  background: rgba(34, 21, 10, 0.65);
+  background: rgba(34, 21, 10, 0.72);
   color: var(--lotus-cream);
   box-shadow: 0 0 30px rgba(230, 186, 88, 0.1);
 }
@@ -661,7 +703,7 @@ mark.highlight {
   color: var(--ink-light-muted);
 }
 
-/* Modal — Mobile-safe torn luminous lotus scrap floating over mud */
+/* Modal */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -773,7 +815,6 @@ mark.highlight {
   color: var(--ink-dark);
 }
 
-/* 16px font-size prevents mobile zoom */
 .form-input,
 .form-textarea {
   width: 100%;
@@ -833,7 +874,6 @@ mark.highlight {
   flex-wrap: wrap;
 }
 
-/* Toast Notification */
 .toast {
   position: fixed;
   bottom: max(1rem, env(safe-area-inset-bottom));
@@ -855,34 +895,13 @@ mark.highlight {
     0 10px 26px rgba(5, 2, 0, 0.8);
 }
 
-/* Desktop & tablet: free-flowing staggered organic scatter */
 @media (min-width: 720px) {
   body {
-    padding: 1.5rem 2rem 5rem;
-  }
-
-  .lotus-sanctuary {
-    display: grid;
-    grid-template-columns: 185px 1fr auto;
-    align-items: center;
-    text-align: left;
-    gap: 1.25rem;
+    padding: 0 2rem 5rem;
   }
 
   .lotus-emblem {
-    width: 185px;
-    margin-bottom: 0;
-  }
-
-  .masthead-actions {
-    margin-top: 0;
-    align-self: flex-start;
-    padding-top: 0.5rem;
-  }
-
-  .controls-section {
-    margin-top: 0.5rem;
-    margin-bottom: 2rem;
+    width: 280px;
   }
 
   .entries-list {
@@ -929,7 +948,13 @@ mark.highlight {
 
 @media (max-width: 420px) {
   body {
-    padding: 0.7rem 0.65rem 3.5rem;
+    padding: 0 0.6rem 3.5rem;
+  }
+
+  .btn-plus,
+  .btn-sort {
+    width: 44px;
+    min-height: 46px;
   }
 
   .entry-card {

@@ -29,7 +29,7 @@
     <div class="lotus-aura-bloom"></div>
     <svg class="mud-ripples-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMin slice">
       <defs>
-        <radialGradient id="pondAura" cx="50%" cy="22%" r="48%">
+        <radialGradient id="pondAura" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#fff7db" stop-opacity="0.34" />
           <stop offset="32%" stop-color="#dfb458" stop-opacity="0.18" />
           <stop offset="70%" stop-color="#6a461c" stop-opacity="0.08" />
@@ -37,96 +37,95 @@
         </radialGradient>
       </defs>
       <rect width="1200" height="700" fill="url(#pondAura)" />
-      <!-- Muddy pond ripples & organic silt ridges -->
-      <ellipse cx="600" cy="175" rx="210" ry="42" fill="none" stroke="#c89f4c" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="28 14 12 10" />
-      <ellipse cx="600" cy="182" rx="340" ry="66" fill="none" stroke="#8b6229" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="42 20 18 14" />
+      <ellipse cx="600" cy="350" rx="220" ry="52" fill="none" stroke="#c89f4c" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="28 14 12 10" />
+      <ellipse cx="600" cy="356" rx="350" ry="78" fill="none" stroke="#8b6229" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="42 20 18 14" />
       <path d="M-40,260 Q220,215 470,255 T980,235 T1260,265" fill="none" stroke="#3c2510" stroke-opacity="0.45" stroke-width="18" />
       <path d="M-20,520 Q300,485 610,530 T1240,505" fill="none" stroke="#2c1b0b" stroke-opacity="0.5" stroke-width="26" />
     </svg>
   </div>
 
+  <!-- Always-sticky center lotus emerging from mud behind scrolling notes -->
+  <div class="sticky-center-lotus" aria-hidden="true">
+    <div class="lotus-emblem">
+      <div class="lotus-inner-aura"></div>
+      <svg class="lotus-svg" viewBox="0 0 220 175" fill="none">
+        <defs>
+          <radialGradient id="coreLight" cx="50%" cy="62%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+            <stop offset="40%" stop-color="#ffe7a3" stop-opacity="0.88" />
+            <stop offset="75%" stop-color="#d49c37" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#5c3b16" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="petalPure" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#fffdf8" />
+            <stop offset="58%" stop-color="#f8ebd0" />
+            <stop offset="100%" stop-color="#c9a567" />
+          </linearGradient>
+          <linearGradient id="petalGold" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#fff9e8" />
+            <stop offset="52%" stop-color="#f2d58a" />
+            <stop offset="100%" stop-color="#9e742d" />
+          </linearGradient>
+          <linearGradient id="mudPetal" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#dfd0b2" />
+            <stop offset="48%" stop-color="#8b683b" />
+            <stop offset="100%" stop-color="#38230f" />
+          </linearGradient>
+          <radialGradient id="mudBank" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#3c240e" />
+            <stop offset="68%" stop-color="#231407" />
+            <stop offset="100%" stop-color="#140b04" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Luminous aura rising from inside the mud -->
+        <ellipse cx="110" cy="108" rx="88" ry="52" fill="url(#coreLight)" />
+
+        <!-- Muddy pool & ripples at the base -->
+        <ellipse cx="110" cy="146" rx="84" ry="18" fill="url(#mudBank)" />
+        <ellipse cx="110" cy="144" rx="64" ry="11" fill="none" stroke="#e8c77b" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="18 8 10 6" />
+        <ellipse cx="110" cy="147" rx="86" ry="15" fill="none" stroke="#a67c37" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="24 12" />
+
+        <!-- Outer mud-kissed cradling sepals -->
+        <path d="M110,142 C82,135 56,112 52,82 C70,92 88,112 110,134 Z" fill="url(#mudPetal)" opacity="0.92" />
+        <path d="M110,142 C138,135 164,112 168,82 C150,92 132,112 110,134 Z" fill="url(#mudPetal)" opacity="0.92" />
+
+        <!-- Parting outer white petals (just beginning to open) -->
+        <path d="M110,138 C76,124 64,88 73,54 C88,68 99,96 110,130 Z" fill="url(#petalPure)" stroke="#d6b46c" stroke-width="0.7" />
+        <path d="M110,138 C144,124 156,88 147,54 C132,68 121,96 110,130 Z" fill="url(#petalPure)" stroke="#d6b46c" stroke-width="0.7" />
+
+        <!-- Inner softly glowing petals -->
+        <path d="M110,135 C86,114 83,76 92,40 C103,58 107,90 110,128 Z" fill="url(#petalGold)" opacity="0.95" />
+        <path d="M110,135 C134,114 137,76 128,40 C117,58 113,90 110,128 Z" fill="url(#petalGold)" opacity="0.95" />
+
+        <!-- Central bud tip just parting with golden light inside -->
+        <path d="M110,132 C94,102 97,58 110,28 C123,58 126,102 110,132 Z" fill="url(#petalPure)" stroke="#fff6db" stroke-width="0.8" />
+        <circle cx="110" cy="64" r="10" fill="#fff7d4" opacity="0.72" filter="url(#lotus-glow)" />
+        <circle cx="110" cy="60" r="3.5" fill="#ffffff" opacity="0.95" />
+      </svg>
+    </div>
+  </div>
+
   <!-- Main unstructured flowing canvas -->
   <div class="canvas-shell">
-    <!-- Opening Little Lotus emerging from mud with inner golden-white aura -->
     <header class="masthead">
-      <div class="lotus-sanctuary">
-        <div class="lotus-emblem" aria-hidden="true">
-          <div class="lotus-inner-aura"></div>
-          <svg class="lotus-svg" viewBox="0 0 220 175" fill="none">
-            <defs>
-              <radialGradient id="coreLight" cx="50%" cy="62%" r="50%">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
-                <stop offset="40%" stop-color="#ffe7a3" stop-opacity="0.88" />
-                <stop offset="75%" stop-color="#d49c37" stop-opacity="0.32" />
-                <stop offset="100%" stop-color="#5c3b16" stop-opacity="0" />
-              </radialGradient>
-              <linearGradient id="petalPure" x1="50%" y1="0%" x2="50%" y2="100%">
-                <stop offset="0%" stop-color="#fffdf8" />
-                <stop offset="58%" stop-color="#f8ebd0" />
-                <stop offset="100%" stop-color="#c9a567" />
-              </linearGradient>
-              <linearGradient id="petalGold" x1="50%" y1="0%" x2="50%" y2="100%">
-                <stop offset="0%" stop-color="#fff9e8" />
-                <stop offset="52%" stop-color="#f2d58a" />
-                <stop offset="100%" stop-color="#9e742d" />
-              </linearGradient>
-              <linearGradient id="mudPetal" x1="50%" y1="0%" x2="50%" y2="100%">
-                <stop offset="0%" stop-color="#dfd0b2" />
-                <stop offset="48%" stop-color="#8b683b" />
-                <stop offset="100%" stop-color="#38230f" />
-              </linearGradient>
-              <radialGradient id="mudBank" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#3c240e" />
-                <stop offset="68%" stop-color="#231407" />
-                <stop offset="100%" stop-color="#140b04" stop-opacity="0" />
-              </radialGradient>
-            </defs>
+      <div class="masthead-free">
+        <p class="masthead-kicker">Born of Mud &amp; Quiet Light</p>
+        <h1 class="masthead-title">Archival Compendium</h1>
+        <p class="masthead-subtitle">
+          Notes gathered on weathered scraps, glowing up from the dark earth. Search freely, scribble a new thought, or export your merged JSON.
+        </p>
+      </div>
 
-            <!-- Luminous aura rising from inside the mud -->
-            <ellipse cx="110" cy="108" rx="88" ry="52" fill="url(#coreLight)" />
-
-            <!-- Muddy pool & ripples at the base -->
-            <ellipse cx="110" cy="146" rx="84" ry="18" fill="url(#mudBank)" />
-            <ellipse cx="110" cy="144" rx="64" ry="11" fill="none" stroke="#e8c77b" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="18 8 10 6" />
-            <ellipse cx="110" cy="147" rx="86" ry="15" fill="none" stroke="#a67c37" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="24 12" />
-
-            <!-- Outer mud-kissed cradling sepals -->
-            <path d="M110,142 C82,135 56,112 52,82 C70,92 88,112 110,134 Z" fill="url(#mudPetal)" opacity="0.92" />
-            <path d="M110,142 C138,135 164,112 168,82 C150,92 132,112 110,134 Z" fill="url(#mudPetal)" opacity="0.92" />
-
-            <!-- Parting outer white petals (just beginning to open) -->
-            <path d="M110,138 C76,124 64,88 73,54 C88,68 99,96 110,130 Z" fill="url(#petalPure)" stroke="#d6b46c" stroke-width="0.7" />
-            <path d="M110,138 C144,124 156,88 147,54 C132,68 121,96 110,130 Z" fill="url(#petalPure)" stroke="#d6b46c" stroke-width="0.7" />
-
-            <!-- Inner softly glowing petals -->
-            <path d="M110,135 C86,114 83,76 92,40 C103,58 107,90 110,128 Z" fill="url(#petalGold)" opacity="0.95" />
-            <path d="M110,135 C134,114 137,76 128,40 C117,58 113,90 110,128 Z" fill="url(#petalGold)" opacity="0.95" />
-
-            <!-- Central bud tip just parting with golden light inside -->
-            <path d="M110,132 C94,102 97,58 110,28 C123,58 126,102 110,132 Z" fill="url(#petalPure)" stroke="#fff6db" stroke-width="0.8" />
-            <circle cx="110" cy="64" r="10" fill="#fff7d4" opacity="0.72" filter="url(#lotus-glow)" />
-            <circle cx="110" cy="60" r="3.5" fill="#ffffff" opacity="0.95" />
+      <div class="masthead-actions">
+        <button type="button" id="exportBtn" class="btn btn-gold" title="Merge original JSON with Local Storage entries and download data.json">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-        </div>
-
-        <div class="masthead-free">
-          <p class="masthead-kicker">Born of Mud &amp; Quiet Light</p>
-          <h1 class="masthead-title">Archival Compendium</h1>
-          <p class="masthead-subtitle">
-            Notes gathered on weathered scraps, glowing up from the dark earth. Search freely, scribble a new thought, or export your merged JSON.
-          </p>
-        </div>
-
-        <div class="masthead-actions">
-          <button type="button" id="exportBtn" class="btn btn-gold" title="Merge original JSON with Local Storage entries and download data.json">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-            <span>Export JSON</span>
-          </button>
-        </div>
+          <span>Export JSON</span>
+        </button>
       </div>
     </header>
 
@@ -142,8 +141,8 @@
       </label>
     </aside>
 
-    <!-- Search Bar + Adjacent Plus Button -->
-    <section class="controls-section" aria-label="Search and add entries">
+    <!-- Sticky Top Bar: Search Bar + Add (+) Button + Sort Button -->
+    <section class="controls-section sticky-top-bar" aria-label="Search, sort, and add entries">
       <div class="search-action-row">
         <div class="search-wrapper">
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -181,6 +180,16 @@
             <line x1="5" y1="12" x2="19" y2="12" />
           </svg>
         </button>
+
+        <button
+          type="button"
+          id="sortBtn"
+          class="btn-sort"
+          aria-label="Sort entries"
+          title="Cycle sort order (Default / A-Z / Z-A)"
+        >
+          <span id="sortLabel">⇅</span>
+        </button>
       </div>
 
       <div class="meta-bar">
@@ -194,8 +203,8 @@
       </div>
     </section>
 
-    <!-- Unstructured, organic scattered notes -->
-    <main>
+    <!-- Unstructured, organic scattered notes scrolling over the sticky lotus -->
+    <main class="scrolling-notes-layer">
       <div id="entriesList" class="entries-list" role="list" aria-live="polite"></div>
 
       <div id="emptyState" class="empty-state hidden">

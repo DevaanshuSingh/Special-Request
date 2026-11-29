@@ -3,17 +3,21 @@
 
   const DATA_FILE_PATH = "./data.json";
   const STORAGE_KEY = "archival_compendium_local_entries_v1";
+  const SORT_MODES = ["default", "asc", "desc"];
 
   /** @type {Record<string, unknown>} */
   let originalData = {};
   /** @type {Record<string, string>} */
   let localEntries = {};
+  let sortModeIndex = 0;
   let toastTimer = null;
 
   // DOM References
   const searchInput = document.getElementById("searchInput");
   const clearSearchBtn = document.getElementById("clearSearchBtn");
   const addEntryBtn = document.getElementById("addEntryBtn");
+  const sortBtn = document.getElementById("sortBtn");
+  const sortLabel = document.getElementById("sortLabel");
   const exportBtn = document.getElementById("exportBtn");
   const entriesList = document.getElementById("entriesList");
   const emptyState = document.getElementById("emptyState");
@@ -37,20 +41,10 @@
   const formError = document.getElementById("formError");
   const toastEl = document.getElementById("toast");
 
-  /**
-   * Checks whether a parsed JSON value is a non-null plain object.
-   * @param {unknown} value
-   * @returns {value is Record<string, unknown>}
-   */
   function isPlainObject(value) {
     return typeof value === "object" && value !== null && !Array.isArray(value);
   }
 
-  /**
-   * Formats any JSON value into a readable string for display and search.
-   * @param {unknown} value
-   * @returns {string}
-   */
   function formatDisplayValue(value) {
     if (typeof value === "string") {
       return value;
@@ -61,10 +55,6 @@
     return JSON.stringify(value, null, 2);
   }
 
-  /**
-   * Loads saved entries from browser Local Storage.
-   * @returns {Record<string, string>}
-   */
   function loadLocalEntries() {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -77,10 +67,6 @@
     }
   }
 
-  /**
-   * Persists local entries to browser Local Storage.
-   * @param {Record<string, string>} entries
-   */
   function saveLocalEntries(entries) {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
@@ -92,9 +78,6 @@
     }
   }
 
-  /**
-   * Loads the local data.json file via fetch.
-   */
   async function loadInitialJson() {
     try {
       const response = await fetch(DATA_FILE_PATH, { cache: "no-store" });
@@ -115,18 +98,10 @@
     render();
   }
 
-  /**
-   * Merges original JSON data and Local Storage entries.
-   * @returns {Record<string, unknown>}
-   */
   function getMergedData() {
     return { ...originalData, ...localEntries };
   }
 
-  /**
-   * Builds an ordered list of entries for rendering (newest local entries first, then original order).
-   * @returns {Array<{ key: string, valueText: string, isLocal: boolean }>}
-   */
   function getDisplayEntries() {
     const merged = getMergedData();
     const localKeys = Object.keys(localEntries);
@@ -136,19 +111,36 @@
     const originalOnlyKeys = Object.keys(merged).filter((k) => !localSet.has(k));
     const orderedKeys = [...orderedLocalKeys, ...originalOnlyKeys];
 
-    return orderedKeys.map((key) => ({
+    const list = orderedKeys.map((key) => ({
       key,
       valueText: formatDisplayValue(merged[key]),
       isLocal: localSet.has(key),
     }));
+
+    const mode = SORT_MODES[sortModeIndex];
+    if (mode === "asc") {
+      list.sort((a, b) => a.key.localeCompare(b.key, undefined, { sensitivity: "base" }));
+    } else if (mode === "desc") {
+      list.sort((a, b) => b.key.localeCompare(a.key, undefined, { sensitivity: "base" }));
+    }
+
+    return list;
   }
 
-  /**
-   * Appends text with safe <mark> highlights for matching search terms.
-   * @param {HTMLElement} parent
-   * @param {string} text
-   * @param {string[]} terms
-   */
+  function updateSortButtonUi() {
+    const mode = SORT_MODES[sortModeIndex];
+    if (mode === "asc") {
+      sortLabel.textContent = "A-Z";
+      sortBtn.title = "Sorted A–Z (tap for Z–A)";
+    } else if (mode === "desc") {
+      sortLabel.textContent = "Z-A";
+      sortBtn.title = "Sorted Z–A (tap for default order)";
+    } else {
+      sortLabel.textContent = "⇅";
+      sortBtn.title = "Default order (tap for A–Z)";
+    }
+  }
+
   function appendHighlightedText(parent, text, terms) {
     if (!terms.length || !text) {
       parent.textContent = text;
@@ -174,10 +166,9 @@
     });
   }
 
-  /**
-   * Renders the filtered list of items and updates counts.
-   */
   function render() {
+    updateSortButtonUi();
+
     const query = searchInput.value.trim();
     const terms = query
       .toLowerCase()
@@ -193,7 +184,6 @@
       return terms.every((term) => haystack.includes(term));
     });
 
-    // Update meta counters
     const totalCount = allEntries.length;
     const localCount = Object.keys(localEntries).length;
 
@@ -212,7 +202,6 @@
       clearLocalBtn.classList.add("hidden");
     }
 
-    // Render list items
     entriesList.innerHTML = "";
 
     if (filtered.length === 0) {
@@ -278,10 +267,6 @@
     entriesList.appendChild(fragment);
   }
 
-  /**
-   * Removes a single entry from Local Storage.
-   * @param {string} key
-   */
   function removeLocalEntry(key) {
     if (!(key in localEntries)) return;
     delete localEntries[key];
@@ -290,9 +275,6 @@
     showToast(`Removed "${key}" from Local Storage.`);
   }
 
-  /**
-   * Opens the Add Entry modal dialog.
-   */
   function openModal() {
     entryForm.reset();
     formError.classList.add("hidden");
@@ -304,18 +286,12 @@
     window.setTimeout(() => entryKeyInput.focus(), 20);
   }
 
-  /**
-   * Closes the Add Entry modal dialog.
-   */
   function closeModal() {
     modalOverlay.classList.add("hidden");
     document.body.style.overflow = "";
     addEntryBtn.focus();
   }
 
-  /**
-   * Checks whether the typed key already exists and displays a subtle hint.
-   */
   function updateKeyHint() {
     const key = entryKeyInput.value.trim();
     const merged = getMergedData();
@@ -328,10 +304,6 @@
     }
   }
 
-  /**
-   * Handles modal form submission.
-   * @param {SubmitEvent} event
-   */
   function handleFormSubmit(event) {
     event.preventDefault();
     const key = entryKeyInput.value.trim();
@@ -359,9 +331,6 @@
     }
   }
 
-  /**
-   * Merges original data with Local Storage entries and triggers a JSON file download.
-   */
   function exportMergedJson() {
     const merged = getMergedData();
     const entryCount = Object.keys(merged).length;
@@ -380,10 +349,6 @@
     showToast(`Exported data.json (${entryCount} ${entryCount === 1 ? "entry" : "entries"}).`);
   }
 
-  /**
-   * Displays a temporary toast message.
-   * @param {string} message
-   */
   function showToast(message) {
     toastEl.textContent = message;
     toastEl.classList.remove("hidden");
@@ -395,7 +360,6 @@
     }, 3200);
   }
 
-  // Event Listeners
   searchInput.addEventListener("input", render);
 
   clearSearchBtn.addEventListener("click", () => {
@@ -411,6 +375,16 @@
   });
 
   addEntryBtn.addEventListener("click", openModal);
+
+  sortBtn.addEventListener("click", () => {
+    sortModeIndex = (sortModeIndex + 1) % SORT_MODES.length;
+    render();
+    const mode = SORT_MODES[sortModeIndex];
+    if (mode === "asc") showToast("Sorted A–Z.");
+    else if (mode === "desc") showToast("Sorted Z–A.");
+    else showToast("Restored default order.");
+  });
+
   closeModalBtn.addEventListener("click", closeModal);
   cancelModalBtn.addEventListener("click", closeModal);
 
@@ -463,7 +437,6 @@
     }
   });
 
-  // Initialize app
   localEntries = loadLocalEntries();
   loadInitialJson();
 })();
