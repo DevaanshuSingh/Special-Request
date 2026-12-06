@@ -8,6 +8,5 @@
   "Python Dictionary Comprehension": "Concise syntax {k: v for k, v in iterable} used to construct key-value mappings cleanly in a single readable expression.",
   "OSI Model Layers": "Seven-layer networking framework: Physical, Data Link, Network, Transport, Session, Presentation, and Application.",
   "Arduino digitalWrite()": "Sets a configured digital pin to either HIGH (5V/3.3V) or LOW (0V) to drive LEDs, relays, or other digital actuators.",
-  "Semantic HTML5 Elements": "Tags such as <header>, <nav>, <main>, <article>, <section>, and <footer> that convey structural meaning to browsers and assistive technologies.",
-  "IT": "Informational Technology"
+  "Semantic HTML5 Elements": "Tags such as <header>, <nav>, <main>, <article>, <section>, and <footer> that convey structural meaning to browsers and assistive technologies."
 }

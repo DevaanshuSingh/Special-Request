@@ -40,11 +40,11 @@ body {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: min(340px, 82vw);
+  width: min(500px, 82vw);
   z-index: 0;
   pointer-events: none;
-  opacity: 0.78;
-  filter: drop-shadow(0 0 36px rgba(244, 181, 200, 0.68));
+  opacity: 0.9;
+  filter: drop-shadow(0 0 36px rgba(221, 255, 0, 0.68));
 }
 
 .sticky-lotus svg {
